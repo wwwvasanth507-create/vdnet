@@ -33,6 +33,7 @@
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/pages.css">
+  <link rel="stylesheet" href="/assets/css/cinema.css">
   <script src="/assets/js/theme.js"></script>
 </head>
 <body>
@@ -102,22 +103,24 @@
     <!-- Architecture Diagram -->
     <section class="section">
       <div class="container">
-        <article class="card reveal">
-          <span class="eyebrow">Deployment Flow</span>
-          <h2 class="section-title" style="font-size:clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem);">Zero-server GitHub-to-Cloudflare pipeline</h2>
-          <p class="card__text" style="max-width:65ch;">
-            Code changes pushed to GitHub automatically trigger a global edge deployment on Cloudflare Pages. Static assets serve directly from edge caches, while optional dynamic actions execute inside isolated Cloudflare Pages Functions.
-          </p>
-          <div class="arch-visual" aria-label="Deployment architecture pipeline">
-            <span class="arch-node">GitHub Repository</span>
-            <span class="arch-arrow" aria-hidden="true">→</span>
-            <span class="arch-node">Cloudflare Pages CI</span>
-            <span class="arch-arrow" aria-hidden="true">→</span>
-            <span class="arch-node">Global Edge CDN</span>
-            <span class="arch-arrow" aria-hidden="true">→</span>
-            <span class="arch-node">Pages Functions (/api/*)</span>
-            <span class="arch-arrow" aria-hidden="true">→</span>
-            <span class="arch-node">D1 / KV / Email</span>
+        <article class="showcase-card reveal" style="min-height:460px;">
+          <img class="showcase-card__media" data-parallax="24" src="/assets/img/edge-globe.jpg" alt="Global fiber-optic edge network sphere" loading="lazy" decoding="async">
+          <div class="showcase-card__overlay" aria-hidden="true"></div>
+          <div class="showcase-card__body" style="max-width:46rem;">
+            <span class="cinema-chapter__eyebrow">Deployment Flow</span>
+            <h2 class="showcase-card__title" style="font-size:clamp(1.75rem, 1.35rem + 1.5vw, 2.6rem);">Zero-server GitHub-to-Cloudflare pipeline</h2>
+            <p class="showcase-card__desc">
+              Code changes pushed to GitHub automatically deploy globally across Cloudflare's edge network. Static assets serve directly from edge caches, while API routes execute inside isolated edge workers.
+            </p>
+            <div class="arch-visual" style="background:rgba(7,10,16,0.68);border-color:rgba(255,255,255,0.14);backdrop-filter:blur(10px);" aria-label="Deployment architecture pipeline">
+              <span class="arch-node" style="background:rgba(15,23,42,0.85);border-color:rgba(255,255,255,0.14);color:#f8fafc;">GitHub</span>
+              <span class="arch-arrow" style="color:#67e8f9;" aria-hidden="true">→</span>
+              <span class="arch-node" style="background:rgba(15,23,42,0.85);border-color:rgba(255,255,255,0.14);color:#f8fafc;">Wrangler CI</span>
+              <span class="arch-arrow" style="color:#67e8f9;" aria-hidden="true">→</span>
+              <span class="arch-node" style="background:rgba(15,23,42,0.85);border-color:rgba(255,255,255,0.14);color:#f8fafc;">Global Edge CDN</span>
+              <span class="arch-arrow" style="color:#67e8f9;" aria-hidden="true">→</span>
+              <span class="arch-node" style="background:rgba(15,23,42,0.85);border-color:rgba(255,255,255,0.14);color:#f8fafc;">/api/contact</span>
+            </div>
           </div>
         </article>
       </div>
@@ -263,5 +266,6 @@
 
   <script src="/assets/js/config.js" defer></script>
   <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/cinema.js" defer></script>
 </body>
 </html>

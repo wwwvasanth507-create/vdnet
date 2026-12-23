@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VDNET Technologies — Connecting Ideas. Creating Technology.</title>
-  <meta name="description" content="VDNET Technologies builds modern software, artificial intelligence solutions, cloud-native digital infrastructure, and a growing ecosystem of independent digital products.">
+  <meta name="description" content="VDNET Technologies builds modern software, artificial intelligence solutions, cloud-native digital infrastructure, VKShop, and Lumina.">
   <meta name="keywords" content="VDNET Technologies, software development, artificial intelligence, cloud computing, digital products, VKShop, Lumina, Cuddalore, Tamil Nadu">
   <meta name="author" content="VDNET Technologies">
   <meta name="robots" content="index, follow">
@@ -15,7 +15,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="VDNET Technologies">
   <meta property="og:title" content="VDNET Technologies — Connecting Ideas. Creating Technology.">
-  <meta property="og:description" content="Software development, artificial intelligence, cloud computing, and a multi-product digital ecosystem engineered for speed, clarity, and global scale.">
+  <meta property="og:description" content="Software development, artificial intelligence, cloud computing, and live digital products — VKShop & Lumina — engineered for speed, clarity, and global scale.">
   <meta property="og:url" content="https://vdnet.in/">
   <meta property="og:image" content="https://vdnet.in/assets/img/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="VDNET Technologies — Connecting Ideas. Creating Technology.">
-  <meta name="twitter:description" content="Modern software, AI, cloud solutions, and independent digital products engineered for the global edge.">
+  <meta name="twitter:description" content="Modern software, AI, cloud solutions, VKShop, and Lumina engineered for the global edge.">
   <meta name="twitter:image" content="https://vdnet.in/assets/img/og-image.png">
 
   <!-- Icons & Manifest -->
@@ -37,11 +37,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
+  <!-- Preload opening frame for instant first paint -->
+  <link rel="preload" as="image" href="/assets/img/hero-backdrop.jpg" fetchpriority="high">
+
   <!-- Styles -->
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/pages.css">
+  <link rel="stylesheet" href="/assets/css/cinema.css">
 
   <!-- Sync theme bootstrap to eliminate theme flash -->
   <script src="/assets/js/theme.js"></script>
@@ -67,7 +71,7 @@
   }
   </script>
 </head>
-<body>
+<body class="has-cinema">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- Header -->
@@ -131,101 +135,253 @@
   </div>
 
   <main id="main-content">
-    <!-- Hero Section -->
-    <section class="hero" aria-label="Introduction">
-      <div class="grid-bg" aria-hidden="true"></div>
-      <div class="hero__glow" aria-hidden="true"></div>
-      <canvas id="hero-network" class="hero__canvas" aria-hidden="true"></canvas>
+    <!-- ================================================================
+         PINNED 4K SCROLL THEATER — Apple-style 4-chapter scrubbed sequence
+         ================================================================ -->
+    <section class="cinema-section" data-cinema-section aria-label="VDNET Technologies Showcase">
+      <div class="cinema-sticky">
+        <!-- Cross-fading 4K backdrop layers driven by lerped scroll progress -->
+        <div class="cinema-media" aria-hidden="true">
+          <img class="cinema-bg is-initial" data-cinema-bg src="/assets/img/hero-backdrop.jpg" alt="" fetchpriority="high" decoding="async">
+          <img class="cinema-bg" data-cinema-bg src="/assets/img/vkshop-cinema.jpg" alt="" decoding="async">
+          <img class="cinema-bg" data-cinema-bg src="/assets/img/lumina-cinema.jpg" alt="" decoding="async">
+          <img class="cinema-bg" data-cinema-bg src="/assets/img/edge-globe.jpg" alt="" decoding="async">
+        </div>
 
-      <div class="container">
-        <div class="hero__inner">
-          <a class="hero__announcement" href="/products/">
-            <span class="hero__announcement-tag">Ecosystem</span>
-            <span>Explore the multi-product directory</span>
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
+        <div class="cinema-scrim" aria-hidden="true"></div>
+        <canvas id="cinema-canvas" class="cinema-canvas" aria-hidden="true"></canvas>
 
-          <h1 class="hero__title">
-            Connecting Ideas.<br>
-            <span class="text-gradient">Creating Technology.</span>
-          </h1>
+        <!-- Synchronized Story Chapters -->
+        <div class="container cinema-content">
+          <div class="cinema-chapters">
+            <!-- Chapter 01 -->
+            <div class="cinema-chapter is-active" data-cinema-chapter>
+              <span class="cinema-chapter__eyebrow">01 / VDNET Technologies</span>
+              <h1 class="cinema-chapter__title">
+                Connecting Ideas.<br>
+                <span class="text-gradient">Creating Technology.</span>
+              </h1>
+              <p class="cinema-chapter__desc">
+                Software development, artificial intelligence, cloud infrastructure, and live digital products engineered for cinematic speed and global reliability.
+              </p>
+              <div class="cinema-chapter__actions">
+                <a class="btn btn--primary btn--lg" href="/products/">
+                  Explore Products
+                  <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+                <a class="btn btn--secondary btn--lg" href="/services/">View Services</a>
+              </div>
+            </div>
 
-          <p class="hero__subtitle">
-            VDNET Technologies engineers modern software platforms, intelligent systems, cloud-native infrastructure, and independent digital products built for speed, clarity, and global reliability.
-          </p>
+            <!-- Chapter 02 -->
+            <div class="cinema-chapter" data-cinema-chapter>
+              <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+                <span class="cinema-chapter__eyebrow cinema-chapter__eyebrow--blue">02 / Commerce Platform</span>
+                <span class="cinema-chapter__badge">Live Now</span>
+              </div>
+              <h2 class="cinema-chapter__title">
+                VKShop.<br>
+                <span class="text-gradient">Commerce, refined.</span>
+              </h2>
+              <p class="cinema-chapter__desc">
+                Our flagship e-commerce storefront designed for effortless mobile browsing, clean catalogs, and instant edge-delivered speed on Cloudflare Workers.
+              </p>
+              <div class="cinema-chapter__actions">
+                <a class="btn btn--primary btn--lg" href="https://home.vkshop.workers.dev" target="_blank" rel="noopener noreferrer">
+                  Visit VKShop
+                  <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+                <a class="btn btn--secondary btn--lg" href="/products/#vkshop">Product Details</a>
+              </div>
+            </div>
 
-          <div class="hero__actions">
-            <a class="btn btn--primary btn--lg" href="/products/">
-              Explore Products
-              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a class="btn btn--secondary btn--lg" href="/services/">View Services</a>
+            <!-- Chapter 03 -->
+            <div class="cinema-chapter" data-cinema-chapter>
+              <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+                <span class="cinema-chapter__eyebrow cinema-chapter__eyebrow--violet">03 / OTT Streaming</span>
+                <span class="cinema-chapter__badge">Live Now</span>
+              </div>
+              <h2 class="cinema-chapter__title">
+                Lumina.<br>
+                <span style="background:linear-gradient(120deg,#a78bfa,#f472b6,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent;">Cinema, reimagined.</span>
+              </h2>
+              <p class="cinema-chapter__desc">
+                An OTT-style digital streaming and entertainment experience built around dark-first visual drama, smooth discovery, and effortless playback across devices.
+              </p>
+              <div class="cinema-chapter__actions">
+                <a class="btn btn--primary btn--lg" href="https://vk.720725115113.workers.dev/" target="_blank" rel="noopener noreferrer">
+                  Launch Lumina
+                  <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+                <a class="btn btn--secondary btn--lg" href="/products/#lumina">Product Details</a>
+              </div>
+            </div>
+
+            <!-- Chapter 04 -->
+            <div class="cinema-chapter" data-cinema-chapter>
+              <span class="cinema-chapter__eyebrow">04 / Global Edge Network</span>
+              <h2 class="cinema-chapter__title">
+                Zero servers.<br>
+                <span class="text-gradient">Always online.</span>
+              </h2>
+              <p class="cinema-chapter__desc">
+                Deployed globally through Cloudflare with automatic GitHub CI/CD, strict security headers, and zero fragile backend servers to babysit.
+              </p>
+              <div class="cinema-chapter__actions">
+                <a class="btn btn--primary btn--lg" href="/technology/">
+                  Explore Architecture
+                  <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+                <a class="btn btn--secondary btn--lg" href="/contact/">Contact Us</a>
+              </div>
+            </div>
           </div>
+        </div>
 
-          <!-- Architectural Pillars (factual engineering commitments, zero vanity stats) -->
-          <div class="pillars-strip" aria-label="Engineering principles">
-            <div class="pillar-item">
-              <span class="pillar-item__label">01 / Architecture</span>
-              <span class="pillar-item__title">Static-First Edge</span>
-              <span class="pillar-item__desc">Deployed globally on Cloudflare Pages without legacy server overhead.</span>
-            </div>
-            <div class="pillar-item">
-              <span class="pillar-item__label">02 / Ecosystem</span>
-              <span class="pillar-item__title">Multi-Product Ready</span>
-              <span class="pillar-item__desc">Structured to scale independent products under one unified identity.</span>
-            </div>
-            <div class="pillar-item">
-              <span class="pillar-item__label">03 / Experience</span>
-              <span class="pillar-item__title">Accessible & Responsive</span>
-              <span class="pillar-item__desc">Crafted for crisp readability across mobile, desktop, dark, and light modes.</span>
-            </div>
-            <div class="pillar-item">
-              <span class="pillar-item__label">04 / Security</span>
-              <span class="pillar-item__title">Privacy-Conscious</span>
-              <span class="pillar-item__desc">HTTPS, strict headers, and optional Cloudflare Turnstile verification.</span>
-            </div>
+        <!-- Bottom Scrubber Timeline HUD -->
+        <div class="container cinema-hud">
+          <div class="cinema-timeline" role="tablist" aria-label="Showcase chapters">
+            <button class="cinema-step is-active" type="button" data-cinema-step>
+              <span class="cinema-step__label">01 Vision</span>
+              <span class="cinema-step__track"><span class="cinema-step__fill"></span></span>
+            </button>
+            <button class="cinema-step" type="button" data-cinema-step>
+              <span class="cinema-step__label">02 VKShop</span>
+              <span class="cinema-step__track"><span class="cinema-step__fill"></span></span>
+            </button>
+            <button class="cinema-step" type="button" data-cinema-step>
+              <span class="cinema-step__label">03 Lumina</span>
+              <span class="cinema-step__track"><span class="cinema-step__fill"></span></span>
+            </button>
+            <button class="cinema-step" type="button" data-cinema-step>
+              <span class="cinema-step__label">04 Edge</span>
+              <span class="cinema-step__track"><span class="cinema-step__fill"></span></span>
+            </button>
+          </div>
+          <div class="cinema-meta">
+            <span class="cinema-scroll-hint"><span class="cinema-scroll-hint__dot"></span> Scroll to play</span>
+            <span data-cinema-timecode>00:00 / 01:00</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Company Introduction -->
+    <!-- Infinite Seamless Capability Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span class="marquee__item"><span class="marquee__dot"></span><strong>VDNET Technologies</strong></span>
+        <span class="marquee__item"><span class="marquee__dot"></span><strong>VKShop</strong> E-Commerce</span>
+        <span class="marquee__item"><span class="marquee__dot"></span><strong>Lumina</strong> OTT Streaming</span>
+        <span class="marquee__item"><span class="marquee__dot"></span>AI & Machine Learning</span>
+        <span class="marquee__item"><span class="marquee__dot"></span>Cloudflare Edge Network</span>
+        <span class="marquee__item"><span class="marquee__dot"></span>Web & Mobile Engineering</span>
+        <span class="marquee__item"><span class="marquee__dot"></span>Cuddalore · Tamil Nadu · India</span>
+        <span class="marquee__item"><span class="marquee__dot"></span><strong>VDNET Technologies</strong></span>
+        <span class="marquee__item"><span class="marquee__dot"></span><strong>VKShop</strong> E-Commerce</span>
+        <span class="marquee__item"><span class="marquee__dot"></span><strong>Lumina</strong> OTT Streaming</span>
+        <span class="marquee__item"><span class="marquee__dot"></span>AI & Machine Learning</span>
+        <span class="marquee__item"><span class="marquee__dot"></span>Cloudflare Edge Network</span>
+        <span class="marquee__item"><span class="marquee__dot"></span>Web & Mobile Engineering</span>
+        <span class="marquee__item"><span class="marquee__dot"></span>Cuddalore · Tamil Nadu · India</span>
+      </div>
+    </div>
+
+    <!-- Engineering Pillars Strip -->
+    <section class="section section--compact">
+      <div class="container">
+        <div class="pillars-strip reveal" style="margin-top:0;" aria-label="Engineering principles">
+          <div class="pillar-item">
+            <span class="pillar-item__label">01 / Architecture</span>
+            <span class="pillar-item__title">Static-First Edge</span>
+            <span class="pillar-item__desc">Deployed globally on Cloudflare without legacy server overhead.</span>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-item__label">02 / Ecosystem</span>
+            <span class="pillar-item__title">Multi-Product Ready</span>
+            <span class="pillar-item__desc">Scaling VKShop, Lumina, and upcoming products under one brand.</span>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-item__label">03 / Experience</span>
+            <span class="pillar-item__title">Cinematic & Fast</span>
+            <span class="pillar-item__desc">60fps scroll choreography with full dark/light accessibility.</span>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-item__label">04 / Security</span>
+            <span class="pillar-item__title">Privacy-Conscious</span>
+            <span class="pillar-item__desc">HTTPS, strict CSP headers, and optional Turnstile verification.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Bleed Widescreen Product Launch Showcases -->
     <section class="section section--bordered">
       <div class="container">
-        <div class="bento-grid">
-          <article class="card bento-span-7 reveal">
-            <span class="eyebrow">Who We Are</span>
-            <h2 class="section-title" style="font-size:clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);">
-              A modern technology company engineered for lasting digital products.
-            </h2>
-            <p class="card__text" style="font-size:1rem;">
-              VDNET Technologies operates at the intersection of software engineering, artificial intelligence, cloud architecture, and product design. Every platform we conceive is anchored in clean fundamentals — fast execution, maintainable architecture, and intuitive human interfaces.
-            </p>
-            <div class="arch-visual" aria-label="VDNET engineering flow">
-              <span class="arch-node">Idea</span>
-              <span class="arch-arrow" aria-hidden="true">→</span>
-              <span class="arch-node">System Design</span>
-              <span class="arch-arrow" aria-hidden="true">→</span>
-              <span class="arch-node">Modern Build</span>
-              <span class="arch-arrow" aria-hidden="true">→</span>
-              <span class="arch-node">Cloudflare Edge</span>
-            </div>
-            <div style="margin-top:0.5rem;">
-              <a class="btn btn--ghost" href="/about/">
-                Read our story & philosophy
-                <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="eyebrow">Live Ecosystem</span>
+            <h2 class="section-title">Featured products</h2>
+            <p class="section-subtitle">Independent digital platforms live on Cloudflare's global edge network.</p>
+          </div>
+          <a class="btn btn--secondary" href="/products/">Open Directory</a>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:1.75rem;">
+          <!-- VKShop Widescreen Showcase -->
+          <article class="showcase-card reveal">
+            <img class="showcase-card__media" data-parallax="26" src="/assets/img/vkshop-cinema.jpg" alt="VKShop translucent glass prism showcase" loading="lazy" decoding="async">
+            <div class="showcase-card__overlay" aria-hidden="true"></div>
+            <div class="showcase-card__body">
+              <div class="showcase-card__brand">
+                <img src="/assets/img/logos/vkshop.svg" alt="VKShop logo" width="52" height="52" loading="lazy">
+                <span class="cinema-chapter__badge">Live</span>
+                <span class="mono" style="font-size:0.72rem;color:#93c5fd;letter-spacing:0.08em;text-transform:uppercase;">E-Commerce</span>
+              </div>
+              <h3 class="showcase-card__title">VKShop</h3>
+              <p class="showcase-card__desc">
+                Fast, structured digital storefront built for smooth mobile discovery, clean catalogs, and edge-powered reliability.
+              </p>
+              <div class="chip-row">
+                <span class="chip">Cloudflare Workers</span>
+                <span class="chip">Mobile-First</span>
+                <span class="chip">Digital Storefront</span>
+              </div>
+              <div class="cinema-chapter__actions">
+                <a class="btn btn--primary" href="https://home.vkshop.workers.dev" target="_blank" rel="noopener noreferrer">
+                  Visit VKShop
+                  <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+                <a class="btn btn--secondary" href="/products/#vkshop">View Details</a>
+              </div>
             </div>
           </article>
 
-          <article class="card bento-span-5 reveal reveal-delay-1" style="padding:0;justify-content:flex-end;min-height:320px;">
-            <img src="/assets/img/hero-backdrop.jpg" alt="Abstract refractive glass geometry representing connected technology" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.78;z-index:0;">
-            <div style="position:relative;z-index:1;padding:1.75rem;background:linear-gradient(to top, rgba(7,8,11,0.92) 25%, rgba(7,8,11,0.18) 100%);margin-top:auto;">
-              <span class="eyebrow" style="color:#67e8f9;">Global Infrastructure</span>
-              <h3 class="card__title" style="color:#f4f6fa;margin-top:0.45rem;">Always-on delivery from the edge.</h3>
-              <p style="font-size:0.875rem;color:#cbd5e1;margin-top:0.4rem;">
-                Zero VPS dependencies, automated GitHub deployments, and global CDN distribution through Cloudflare Pages.
+          <!-- Lumina Widescreen Showcase -->
+          <article class="showcase-card reveal">
+            <img class="showcase-card__media" data-parallax="26" src="/assets/img/lumina-cinema.jpg" alt="Lumina luminous glass cinema ribbons showcase" loading="lazy" decoding="async">
+            <div class="showcase-card__overlay" aria-hidden="true"></div>
+            <div class="showcase-card__body">
+              <div class="showcase-card__brand">
+                <img src="/assets/img/logos/lumina.svg" alt="Lumina logo" width="52" height="52" loading="lazy">
+                <span class="cinema-chapter__badge">Live</span>
+                <span class="mono" style="font-size:0.72rem;color:#f472b6;letter-spacing:0.08em;text-transform:uppercase;">Streaming & Entertainment</span>
+              </div>
+              <h3 class="showcase-card__title">Lumina</h3>
+              <p class="showcase-card__desc">
+                An OTT-style streaming entertainment platform crafted with dark-first visual drama, fluid browsing, and edge-fast access across devices.
               </p>
+              <div class="chip-row">
+                <span class="chip">OTT Streaming</span>
+                <span class="chip">Dark-First UI</span>
+                <span class="chip">Cloudflare Workers</span>
+              </div>
+              <div class="cinema-chapter__actions">
+                <a class="btn btn--primary" href="https://vk.720725115113.workers.dev/" target="_blank" rel="noopener noreferrer">
+                  Launch Lumina
+                  <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+                <a class="btn btn--secondary" href="/products/#lumina">View Details</a>
+              </div>
             </div>
           </article>
         </div>
@@ -245,7 +401,7 @@
         </div>
 
         <div class="grid grid--4">
-          <article class="card reveal reveal-delay-1">
+          <article class="card card-tilt reveal reveal-delay-1">
             <div class="card__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
             </div>
@@ -253,7 +409,7 @@
             <p class="card__text">Clean, maintainable web and mobile applications crafted with modern standards and accessible UI systems.</p>
           </article>
 
-          <article class="card reveal reveal-delay-2">
+          <article class="card card-tilt reveal reveal-delay-2">
             <div class="card__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/></svg>
             </div>
@@ -261,7 +417,7 @@
             <p class="card__text">Practical AI integration, intelligent automation workflows, and human-centered decision support tools.</p>
           </article>
 
-          <article class="card reveal reveal-delay-3">
+          <article class="card card-tilt reveal reveal-delay-3">
             <div class="card__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
             </div>
@@ -269,7 +425,7 @@
             <p class="card__text">Serverless, static-first cloud architectures powered by global edge networks and resilient automation.</p>
           </article>
 
-          <article class="card reveal reveal-delay-4">
+          <article class="card card-tilt reveal reveal-delay-4">
             <div class="card__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
             </div>
@@ -280,35 +436,8 @@
       </div>
     </section>
 
-    <!-- Featured Products -->
-    <section class="section section--bordered">
-      <div class="container">
-        <div class="section-header section-header--split reveal">
-          <div>
-            <span class="eyebrow">Product Ecosystem</span>
-            <h2 class="section-title">Featured products</h2>
-            <p class="section-subtitle">Independent platforms developed within the VDNET Technologies product directory.</p>
-          </div>
-          <a class="btn btn--secondary" href="/products/">View Full Directory</a>
-        </div>
-
-        <div class="grid grid--2" data-featured-products>
-          <article class="card">
-            <h3 class="card__title">VKShop</h3>
-            <p class="card__text">VDNET Technologies' live digital storefront and commerce platform.</p>
-            <a class="btn btn--ghost btn--sm" href="https://home.vkshop.workers.dev" target="_blank" rel="noopener noreferrer">Visit VKShop →</a>
-          </article>
-          <article class="card">
-            <h3 class="card__title">Lumina</h3>
-            <p class="card__text">OTT-style digital streaming and entertainment platform.</p>
-            <a class="btn btn--ghost btn--sm" href="https://vk.720725115113.workers.dev/" target="_blank" rel="noopener noreferrer">Visit Lumina →</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- Why Choose VDNET -->
-    <section class="section section--elevated section--bordered">
+    <section class="section section--bordered">
       <div class="container">
         <div class="section-header section-header--center reveal">
           <span class="eyebrow">Why VDNET</span>
@@ -317,19 +446,19 @@
         </div>
 
         <div class="grid grid--3">
-          <article class="card reveal reveal-delay-1">
+          <article class="card card-tilt reveal reveal-delay-1">
             <span class="mono" style="font-size:0.75rem;color:var(--brand-cyan);">01</span>
             <h3 class="card__title">Performance First</h3>
             <p class="card__text">Clean HTML5, lean CSS, minimal scripts, lazy media loading, and edge caching keep every interaction immediate.</p>
           </article>
 
-          <article class="card reveal reveal-delay-2">
+          <article class="card card-tilt reveal reveal-delay-2">
             <span class="mono" style="font-size:0.75rem;color:var(--brand-cyan);">02</span>
             <h3 class="card__title">Minimal Operational Risk</h3>
             <p class="card__text">Static-first hosting eliminates always-on server maintenance, database sprawl, and fragile runtime dependencies.</p>
           </article>
 
-          <article class="card reveal reveal-delay-3">
+          <article class="card card-tilt reveal reveal-delay-3">
             <span class="mono" style="font-size:0.75rem;color:var(--brand-cyan);">03</span>
             <h3 class="card__title">Scalable Design Systems</h3>
             <p class="card__text">Shared design tokens, semantic accessibility, and modular product architecture let new initiatives ship cleanly.</p>
@@ -339,7 +468,7 @@
     </section>
 
     <!-- Latest Announcements -->
-    <section class="section section--bordered">
+    <section class="section section--elevated section--bordered">
       <div class="container">
         <div class="section-header section-header--split reveal">
           <div>
@@ -406,7 +535,7 @@
             <span class="brand__name">VDNET <span class="brand__suffix">Technologies</span></span>
           </a>
           <p class="footer-tagline">Connecting Ideas. Creating Technology. Software development, artificial intelligence, cloud computing, and digital products.</p>
-          <span class="infra-pill">Hosted on Cloudflare Pages</span>
+          <span class="infra-pill">Hosted on Cloudflare</span>
         </div>
 
         <div class="footer-col">
@@ -453,5 +582,6 @@
   <script src="/assets/js/config.js" defer></script>
   <script src="/assets/js/products-data.js" defer></script>
   <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/cinema.js" defer></script>
 </body>
 </html>
