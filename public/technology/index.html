@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technology — VDNET Technologies</title>
+  <meta name="description" content="Explore the technologies, edge-native Cloudflare Pages architecture, security controls, and engineering capabilities powering VDNET Technologies.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#07080b">
+  <link rel="canonical" href="https://vdnet.in/technology/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VDNET Technologies">
+  <meta property="og:title" content="Technology & Engineering — VDNET Technologies">
+  <meta property="og:description" content="Static-first edge architecture, web standards, serverless functions, and security practices at VDNET Technologies.">
+  <meta property="og:url" content="https://vdnet.in/technology/">
+  <meta property="og:image" content="https://vdnet.in/assets/img/og-image.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Technology & Engineering — VDNET Technologies">
+  <meta name="twitter:description" content="Static-first edge architecture, web standards, serverless functions, and security practices.">
+  <meta name="twitter:image" content="https://vdnet.in/assets/img/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+  <script src="/assets/js/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="VDNET Technologies Home">
+        <svg class="brand__mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs><linearGradient id="hdr-grad" x1="8" y1="10" x2="56" y2="54" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="52%" stop-color="#06B6D4"/><stop offset="100%" stop-color="#6366F1"/></linearGradient></defs>
+          <path d="M10 17L24.5 47L35.5 25.5" stroke="url(#hdr-grad)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M29 16.5H39.5C48.2 16.5 54 22.6 54 32C54 41.4 48.2 47.5 39.5 47.5H32.5" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="10" cy="17" r="3.4" fill="#3B82F6"/><circle cx="24.5" cy="47" r="3.4" fill="#06B6D4"/><circle cx="35.5" cy="25.5" r="3.2" fill="#6366F1"/>
+        </svg>
+        <span class="brand__name">VDNET <span class="brand__suffix">Technologies</span></span>
+      </a>
+      <nav class="nav-desktop" aria-label="Primary navigation">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="/about/">About</a>
+        <a class="nav-link" href="/products/">Products</a>
+        <a class="nav-link" href="/services/">Services</a>
+        <a class="nav-link" href="/technology/" aria-current="page">Technology</a>
+        <a class="nav-link" href="/contact/">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+        </button>
+        <a class="btn btn--primary btn--sm header-cta" href="/contact/">Start a Conversation</a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon-close" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" data-mobile-drawer aria-hidden="true">
+    <nav class="mobile-drawer__nav" aria-label="Mobile navigation">
+      <a class="mobile-drawer__link" href="/">Home <span aria-hidden="true">→</span></a>
+      <a class="mobile-drawer__link" href="/about/">About <span aria-hidden="true">→</span></a>
+      <a class="mobile-drawer__link" href="/products/">Products <span aria-hidden="true">→</span></a>
+      <a class="mobile-drawer__link" href="/services/">Services <span aria-hidden="true">→</span></a>
+      <a class="mobile-drawer__link" href="/technology/" aria-current="page">Technology <span aria-hidden="true">→</span></a>
+      <a class="mobile-drawer__link" href="/contact/">Contact <span aria-hidden="true">→</span></a>
+    </nav>
+    <div class="mobile-drawer__footer">
+      <a class="btn btn--primary btn--lg" href="/contact/" style="width:100%;">Start a Conversation</a>
+      <p class="mobile-drawer__tagline">Connecting Ideas. Creating Technology.</p>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="grid-bg" aria-hidden="true"></div>
+      <div class="page-hero__glow" aria-hidden="true"></div>
+      <div class="container page-hero__inner">
+        <span class="eyebrow">Technology & Architecture</span>
+        <h1 class="page-hero__title">Engineered for the edge. Designed for longevity.</h1>
+        <p class="lead">
+          Every VDNET platform starts with lean, standard web technologies deployed through Cloudflare's global network — eliminating unnecessary backend servers and operational friction.
+        </p>
+      </div>
+    </section>
+
+    <!-- Architecture Diagram -->
+    <section class="section">
+      <div class="container">
+        <article class="card reveal">
+          <span class="eyebrow">Deployment Flow</span>
+          <h2 class="section-title" style="font-size:clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem);">Zero-server GitHub-to-Cloudflare pipeline</h2>
+          <p class="card__text" style="max-width:65ch;">
+            Code changes pushed to GitHub automatically trigger a global edge deployment on Cloudflare Pages. Static assets serve directly from edge caches, while optional dynamic actions execute inside isolated Cloudflare Pages Functions.
+          </p>
+          <div class="arch-visual" aria-label="Deployment architecture pipeline">
+            <span class="arch-node">GitHub Repository</span>
+            <span class="arch-arrow" aria-hidden="true">→</span>
+            <span class="arch-node">Cloudflare Pages CI</span>
+            <span class="arch-arrow" aria-hidden="true">→</span>
+            <span class="arch-node">Global Edge CDN</span>
+            <span class="arch-arrow" aria-hidden="true">→</span>
+            <span class="arch-node">Pages Functions (/api/*)</span>
+            <span class="arch-arrow" aria-hidden="true">→</span>
+            <span class="arch-node">D1 / KV / Email</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Capabilities Bento -->
+    <section class="section section--elevated section--bordered">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Engineering Stack</span>
+          <h2 class="section-title">Core technologies & capabilities</h2>
+          <p class="section-subtitle">Deliberate choices prioritizing browser standards, speed, accessibility, and zero vendor lock-in.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="card bento-span-6 reveal">
+            <h3 class="card__title">Front-End Standards</h3>
+            <p class="card__text">Zero-bloat static markup with custom CSS design tokens, fluid responsive grids, semantic HTML5 landmarks, and modular vanilla JavaScript.</p>
+            <div class="chip-row">
+              <span class="chip">HTML5</span>
+              <span class="chip">CSS3 Custom Properties</span>
+              <span class="chip">Modern ES JavaScript</span>
+              <span class="chip">SVG Vector Graphics</span>
+              <span class="chip">Web App Manifest</span>
+            </div>
+          </article>
+
+          <article class="card bento-span-6 reveal reveal-delay-1">
+            <h3 class="card__title">Edge Hosting & Serverless</h3>
+            <p class="card__text">Hosted 100% inside the Cloudflare ecosystem with automated TLS, HTTP/3, smart cache headers, and optional serverless functions.</p>
+            <div class="chip-row">
+              <span class="chip">Cloudflare Pages</span>
+              <span class="chip">Pages Functions</span>
+              <span class="chip">Cloudflare D1 (Optional)</span>
+              <span class="chip">Cloudflare KV (Optional)</span>
+              <span class="chip">Send Email Binding</span>
+            </div>
+          </article>
+
+          <article class="card bento-span-4 reveal">
+            <h3 class="card__title">Security Hardening</h3>
+            <p class="card__text">Strict response headers via <span class="code-pill">_headers</span>, server-side input validation, honeypot spam traps, and optional Cloudflare Turnstile.</p>
+            <div class="chip-row">
+              <span class="chip">CSP</span>
+              <span class="chip">HSTS</span>
+              <span class="chip">Turnstile</span>
+              <span class="chip">X-Content-Type-Options</span>
+            </div>
+          </article>
+
+          <article class="card bento-span-4 reveal reveal-delay-1">
+            <h3 class="card__title">SEO & Discoverability</h3>
+            <p class="card__text">Every route ships real pre-rendered HTML with canonical links, Open Graph previews, Twitter Cards, XML sitemap, and structured JSON-LD data.</p>
+            <div class="chip-row">
+              <span class="chip">Open Graph</span>
+              <span class="chip">Twitter Cards</span>
+              <span class="chip">JSON-LD</span>
+              <span class="chip">Sitemap.xml</span>
+            </div>
+          </article>
+
+          <article class="card bento-span-4 reveal reveal-delay-2">
+            <h3 class="card__title">Performance & UX</h3>
+            <p class="card__text">No heavy runtime bundles, lazy media decoding, reduced-motion compliance, dark/light theme persistence, and keyboard-accessible controls.</p>
+            <div class="chip-row">
+              <span class="chip">Zero Dependencies</span>
+              <span class="chip">Lazy Loading</span>
+              <span class="chip">WCAG Focus States</span>
+              <span class="chip">Reduced Motion</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <span class="eyebrow">Architecture Inquiries</span>
+          <h2 class="cta-banner__title">Planning a fast, low-maintenance web platform?</h2>
+          <div class="cta-banner__actions">
+            <a class="btn btn--primary btn--lg" href="/contact/?subject=Technology%20Architecture">Talk to Us</a>
+            <a class="btn btn--secondary btn--lg" href="/products/">Explore Products</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <svg class="brand__mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <defs><linearGradient id="ftr-grad" x1="8" y1="10" x2="56" y2="54" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="52%" stop-color="#06B6D4"/><stop offset="100%" stop-color="#6366F1"/></linearGradient></defs>
+              <path d="M10 17L24.5 47L35.5 25.5" stroke="url(#ftr-grad)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M29 16.5H39.5C48.2 16.5 54 22.6 54 32C54 41.4 48.2 47.5 39.5 47.5H32.5" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="10" cy="17" r="3.4" fill="#3B82F6"/><circle cx="24.5" cy="47" r="3.4" fill="#06B6D4"/><circle cx="35.5" cy="25.5" r="3.2" fill="#6366F1"/>
+            </svg>
+            <span class="brand__name">VDNET <span class="brand__suffix">Technologies</span></span>
+          </a>
+          <p class="footer-tagline">Connecting Ideas. Creating Technology. Software development, artificial intelligence, cloud computing, and digital products.</p>
+          <span class="infra-pill">Hosted on Cloudflare Pages</span>
+        </div>
+        <div class="footer-col">
+          <h3>Company</h3>
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about/">About Us</a></li>
+            <li><a href="/technology/">Technology</a></li>
+            <li><a href="/contact/">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Products</h3>
+          <ul class="footer-links">
+            <li><a href="/products/#vkshop">VKShop</a></li>
+            <li><a href="/products/#jalra">Jalra</a></li>
+            <li><a href="/products/#campusplayer">CampusPlayer</a></li>
+            <li><a href="/products/#kuttychat">Kutty Chat</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Capabilities</h3>
+          <ul class="footer-links">
+            <li><a href="/services/#web">Web Development</a></li>
+            <li><a href="/services/#mobile">Mobile Apps</a></li>
+            <li><a href="/services/#ai">AI & Machine Learning</a></li>
+            <li><a href="/services/#cloud">Cloud Solutions</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> VDNET Technologies. All rights reserved.</span>
+        <div class="footer-legal">
+          <a href="/privacy/">Privacy Policy</a>
+          <a href="/terms/">Terms of Use</a>
+          <a href="/sitemap.xml">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/config.js" defer></script>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

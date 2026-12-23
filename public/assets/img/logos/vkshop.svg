@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="VKShop Logo">
+  <defs>
+    <linearGradient id="vk-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#vk-bg)"/>
+  <path d="M19 25H45L42.5 46H21.5L19 25Z" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M25 25V21C25 17.134 28.134 14 32 14C35.866 14 39 17.134 39 21V25" stroke="#BAE6FD" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M26 32.5L31.5 40L38.5 31" stroke="#38BDF8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

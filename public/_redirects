@@ -1,0 +1,17 @@
+# ==========================================================================
+# VDNET Technologies — Cloudflare Pages Redirects
+# --------------------------------------------------------------------------
+# Clean canonical URLs for direct .html requests.
+# Missing paths automatically serve /404.html with HTTP 404 status.
+# ==========================================================================
+
+/home          /             301
+/about-us      /about/       301
+/about.html    /about/       301
+/products.html /products/    301
+/services.html /services/    301
+/tech          /technology/  301
+/technology.html /technology/ 301
+/contact.html  /contact/     301
+/privacy.html  /privacy/     301
+/terms.html    /terms/       301

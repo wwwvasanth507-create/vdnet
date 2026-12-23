@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="VDNET Technologies Mark">
+  <defs>
+    <linearGradient id="vdnet-mark-grad" x1="8" y1="10" x2="56" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="50%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+  </defs>
+  <path d="M10 17L24.5 47L35.5 25.5" stroke="url(#vdnet-mark-grad)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M29 16.5H39.5C48.2 16.5 54 22.6 54 32C54 41.4 48.2 47.5 39.5 47.5H32.5" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="10" cy="17" r="3.4" fill="#3B82F6"/>
+  <circle cx="24.5" cy="47" r="3.4" fill="#06B6D4"/>
+  <circle cx="35.5" cy="25.5" r="3.2" fill="#6366F1"/>
+</svg>
