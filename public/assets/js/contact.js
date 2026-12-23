@@ -13,13 +13,23 @@ document.addEventListener("DOMContentLoaded", () => {
   const emailEls = document.querySelectorAll("[data-contact-email]");
   const socialsWrap = document.querySelector("[data-social-links]");
 
-  /* Hydrate configured email & socials */
+  /* Hydrate configured email, phone, location & socials */
   emailEls.forEach((el) => {
-    const addr = cfg.contactEmail || "contact@vdnet.example";
+    const addr = cfg.contactEmail || "vasanthofficial2008@gmail.com";
     if (el.tagName === "A") {
       el.href = `mailto:${addr}`;
     }
     el.textContent = addr;
+  });
+  document.querySelectorAll("[data-contact-phone]").forEach((el) => {
+    const phone = cfg.contactPhone || "+91 73586 54720";
+    if (el.tagName === "A") {
+      el.href = cfg.contactPhoneHref || "tel:+917358654720";
+    }
+    el.textContent = phone;
+  });
+  document.querySelectorAll("[data-contact-location]").forEach((el) => {
+    el.textContent = cfg.location || "Cuddalore, Tamil Nadu, India";
   });
 
   if (socialsWrap && Array.isArray(cfg.socials)) {

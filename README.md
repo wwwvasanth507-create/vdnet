@@ -63,10 +63,7 @@ vdnet/
             └── logos/                # Crisp vector marks for VDNET & each product
                 ├── vdnet-mark.svg
                 ├── vkshop.svg
-                ├── jalra.svg
-                ├── campusplayer.svg
-                ├── kuttychat.svg
-                └── future-lab.svg
+                └── lumina.svg
 ```
 
 ---
@@ -77,7 +74,7 @@ vdnet/
 | --- | --- |
 | `/` | Hero with animated node constellation, engineering pillars, company intro, core domains, featured products, why VDNET, announcements, and CTA |
 | `/about/` | Company overview, mission & vision, values, technology philosophy, and phased journey |
-| `/products/` | Searchable & filterable product directory (**VKShop**, **Jalra**, **CampusPlayer**, **Kutty Chat**, **Future VDNET Products**) with accessible detail modal and `#product-id` deep links |
+| `/products/` | Searchable & filterable product directory (**VKShop** at `https://home.vkshop.workers.dev` and **Lumina** at `https://vk.720725115113.workers.dev/`) with accessible detail modal and deep links |
 | `/services/` | Web Development, Mobile App Development, AI & Machine Learning, Cloud Solutions, E-commerce Development, Software Automation, Digital Infrastructure |
 | `/technology/` | GitHub-to-Cloudflare deployment pipeline and engineering stack |
 | `/contact/` | Validated contact form routed to `POST /api/contact`, placeholder email, info cards, and social channels |

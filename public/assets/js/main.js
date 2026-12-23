@@ -98,9 +98,53 @@ document.addEventListener("DOMContentLoaded", () => {
   const featuredContainer = document.querySelector("[data-featured-products]");
   if (featuredContainer && Array.isArray(window.VDNET_PRODUCTS)) {
     const featured = window.VDNET_PRODUCTS.filter((p) => p.featured).slice(0, 4);
-    featuredContainer.innerHTML = featured
-      .map(
-        (p, idx) => `
+    if (featured.length === 2) {
+      featuredContainer.classList.remove("grid--4");
+      featuredContainer.classList.add("grid--2");
+    }
+    if (featured.length === 1) {
+      const p = featured[0];
+      const isExternal = p.websiteUrl && /^https?:\/\//i.test(p.websiteUrl);
+      featuredContainer.style.gridTemplateColumns = "1fr";
+      featuredContainer.innerHTML = `
+      <article class="card reveal" style="padding:clamp(1.75rem,3.5vw,2.5rem);">
+        <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:2rem;">
+          <div style="display:flex;flex-direction:column;gap:1.1rem;max-width:40rem;">
+            <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+              <img class="product-card__logo" src="${escapeHtml(p.logo)}" alt="${escapeHtml(p.name)} logo" width="56" height="56" loading="lazy" decoding="async">
+              <div>
+                <div class="product-card__category">${escapeHtml(p.category)}</div>
+                <h3 class="card__title" style="font-size:1.65rem;margin-top:0.15rem;">${escapeHtml(p.name)}</h3>
+              </div>
+              <span class="badge badge--dot badge--${escapeHtml(p.statusKey)}">${escapeHtml(p.status)}</span>
+            </div>
+            <p class="card__text" style="font-size:1rem;">${escapeHtml(p.description || p.shortDescription)}</p>
+            <div class="chip-row" aria-label="Technology focus">
+              ${(p.techFocus || []).map((t) => `<span class="chip">${escapeHtml(t)}</span>`).join("")}
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:0.25rem;">
+              ${
+                p.websiteUrl
+                  ? `<a class="btn btn--primary" href="${escapeHtml(p.websiteUrl)}"${
+                      isExternal ? ' target="_blank" rel="noopener noreferrer"' : ""
+                    }>${escapeHtml(p.websiteLabel || "Visit Website")} <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>`
+                  : ""
+              }
+              <a class="btn btn--secondary" href="/products/#${encodeURIComponent(p.id)}">View Details</a>
+            </div>
+          </div>
+          <div style="min-width:240px;flex:0 1 320px;padding:1.25rem;border-radius:var(--radius-md);border:1px solid var(--border-subtle);background:var(--bg-elevated);">
+            <div class="modal__label" style="margin-bottom:0.75rem;">Key Highlights</div>
+            <ul class="card__list">
+              ${(p.features || []).slice(0, 4).map((f) => `<li>${escapeHtml(f)}</li>`).join("")}
+            </ul>
+          </div>
+        </div>
+      </article>`;
+    } else {
+      featuredContainer.innerHTML = featured
+        .map(
+          (p, idx) => `
       <article class="card reveal reveal-delay-${(idx % 4) + 1}">
         <div class="product-card__head">
           <img class="product-card__logo" src="${p.logo}" alt="${escapeHtml(p.name)} logo" width="52" height="52" loading="lazy" decoding="async">
@@ -112,14 +156,22 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
         <p class="card__text">${escapeHtml(p.shortDescription)}</p>
         <div class="product-card__actions">
+          ${
+            p.websiteUrl
+              ? `<a class="btn btn--primary btn--sm" href="${escapeHtml(p.websiteUrl)}"${
+                  /^https?:\/\//i.test(p.websiteUrl) ? ' target="_blank" rel="noopener noreferrer"' : ""
+                }>${escapeHtml(p.websiteLabel || "Visit Website")}</a>`
+              : ""
+          }
           <a class="btn btn--ghost btn--sm" href="/products/#${encodeURIComponent(p.id)}">
-            Explore details
+            Details
             <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </div>
       </article>`
-      )
-      .join("");
+        )
+        .join("");
+    }
 
     // Observe dynamically added reveals
     if ("IntersectionObserver" in window && !prefersReducedMotion) {

@@ -82,6 +82,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (countEl) {
       countEl.textContent = `${items.length} ${items.length === 1 ? "product" : "products"} shown`;
     }
+    grid.classList.toggle("grid--2", items.length === 2);
+    grid.classList.toggle("grid--3", items.length !== 2);
+    grid.style.gridTemplateColumns = items.length === 1 ? "minmax(0, 680px)" : "";
 
     if (!items.length) {
       grid.innerHTML = `
@@ -189,7 +192,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
         <p class="lead" style="font-size:1rem;">${escape(product.description)}</p>
         <div class="modal__section">
-          <div class="modal__label">Planned & Core Capabilities</div>
+          <div class="modal__label">Capabilities</div>
           <ul class="card__list">
             ${(product.features || []).map((f) => `<li>${escape(f)}</li>`).join("")}
           </ul>

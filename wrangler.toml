@@ -41,11 +41,11 @@ run_worker_first = ["/api/*"]
 #
 # [[send_email]]
 # name = "SEND_EMAIL"
-# destination_address = "contact@vdnet.in"
+# destination_address = "vasanthofficial2008@gmail.com"
 
 # --- Optional: Environment Variables (set secrets via Dashboard/CLI) ---
 # [vars]
-# CONTACT_TO_EMAIL = "contact@vdnet.in"
+# CONTACT_TO_EMAIL = "vasanthofficial2008@gmail.com"
 # CONTACT_FROM_EMAIL = "noreply@vdnet.in"
 #
 # Secrets (never commit plaintext values!):
