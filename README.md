@@ -10,6 +10,8 @@ A minimalist, responsive, static-first corporate website for **VDNET Technologie
 
 - **Static-First Frontend:** Pure HTML5, CSS3 design tokens, and modern modular ES JavaScript inside `public/`.
 - **Zero Build Step Required:** Deploys straight to Cloudflare Pages edge CDN with instant global availability.
+- **Multi-Page 4K Scroll Cinema:** Pinned sticky scroll-scrubbed theaters (`data-cinema-section`) across Home (2 theaters), About, Products, Services, Technology, and Contact with smooth `lerp` + `requestAnimationFrame` camera dollies, live timecodes, clickable chapter scrubbers, optical `<canvas>` particles, parallax galleries, and seamless capability marquee — zero external JS dependencies.
+- **Editorial Typography Quartet:** `Syne` (sculpture display), `Instrument Serif` (italic pull-quote accents), `Space Grotesk` (headings), `Plus Jakarta Sans` (body), and `JetBrains Mono` (HUD/timecodes).
 - **Dual Theme System:** Obsidian Dark (default) and Arctic Paper Light themes with `localStorage` persistence and `prefers-color-scheme` detection (no theme flash).
 - **Dynamic Contact Endpoint:** Native **Cloudflare Pages Function** at `functions/api/contact.js` (`POST /api/contact`) supporting server-side validation, honeypot spam protection, optional **Cloudflare Turnstile**, and Cloudflare-native storage/delivery (**D1**, **KV**, or **Send Email** binding).
 - **No Fabricated Claims:** Zero fake customer counts, testimonials, ratings, or certifications. All product statuses and placeholders are honestly labeled and easily configurable.

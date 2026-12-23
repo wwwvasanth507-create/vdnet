@@ -27,7 +27,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="/assets/img/mobile-studio.jpg" fetchpriority="high">
 
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
@@ -36,7 +37,7 @@
   <link rel="stylesheet" href="/assets/css/cinema.css">
   <script src="/assets/js/theme.js"></script>
 </head>
-<body>
+<body class="has-cinema">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header" role="banner">
@@ -88,152 +89,155 @@
   </div>
 
   <main id="main-content">
-    <section class="page-hero">
-      <div class="grid-bg" aria-hidden="true"></div>
-      <div class="page-hero__glow" aria-hidden="true"></div>
-      <div class="container page-hero__inner">
-        <span class="eyebrow">Services & Solutions</span>
-        <h1 class="page-hero__title">Engineering capabilities built for modern digital demands.</h1>
-        <p class="lead">
-          From clean web applications to intelligent automation and edge-native cloud setups, VDNET Technologies focuses on practical, maintainable delivery across seven core areas.
-        </p>
+    <!-- 4-Chapter Pinned 4K Services Theater -->
+    <section class="cinema-section" data-cinema-section data-cinema-palette="emerald" aria-label="VDNET Services Film">
+      <div class="cinema-sticky">
+        <div class="cinema-media" aria-hidden="true">
+          <img class="cinema-bg is-initial" data-cinema-bg src="/assets/img/mobile-studio.jpg" alt="" fetchpriority="high" decoding="async">
+          <img class="cinema-bg" data-cinema-bg src="/assets/img/ai-neural.jpg" alt="" decoding="async">
+          <img class="cinema-bg" data-cinema-bg src="/assets/img/cloud-horizon.jpg" alt="" decoding="async">
+          <img class="cinema-bg" data-cinema-bg src="/assets/img/automation-core.jpg" alt="" decoding="async">
+        </div>
+        <div class="cinema-scrim" aria-hidden="true"></div>
+        <canvas class="cinema-canvas" aria-hidden="true"></canvas>
+
+        <div class="container cinema-content">
+          <div class="cinema-chapters">
+            <div class="cinema-chapter is-active" data-cinema-chapter>
+              <span class="cinema-chapter__eyebrow">01 / Web & Mobile Craft</span>
+              <h1 class="cinema-chapter__title">
+                Interfaces built to feel <span class="serif-accent text-gradient">effortless.</span>
+              </h1>
+              <p class="cinema-chapter__desc">Responsive web portals, progressive mobile apps, and fast static-first digital storefronts engineered for every screen size.</p>
+            </div>
+
+            <div class="cinema-chapter" data-cinema-chapter>
+              <span class="cinema-chapter__eyebrow">02 / AI & Machine Learning</span>
+              <h2 class="cinema-chapter__title">
+                Intelligence with <span class="serif-accent text-gradient">purpose.</span>
+              </h2>
+              <p class="cinema-chapter__desc">Practical AI integration, workflow intelligence, and smart discovery experiences without bloated dependencies.</p>
+            </div>
+
+            <div class="cinema-chapter" data-cinema-chapter>
+              <span class="cinema-chapter__eyebrow cinema-chapter__eyebrow--blue">03 / Cloud Monoliths</span>
+              <h2 class="cinema-chapter__title">
+                Global scale. <span class="serif-accent text-gradient">Zero</span> servers.
+              </h2>
+              <p class="cinema-chapter__desc">Edge-native deployments on Cloudflare with automated HTTPS, caching, DNS, and hardened HTTP headers.</p>
+            </div>
+
+            <div class="cinema-chapter" data-cinema-chapter>
+              <span class="cinema-chapter__eyebrow">04 / Software Automation</span>
+              <h2 class="cinema-chapter__title">
+                Repeatable <span class="serif-accent text-gradient">precision.</span>
+              </h2>
+              <p class="cinema-chapter__desc">Automated GitHub CI/CD pipelines, clean validation scripts, and structured workflows that keep teams moving fast.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="container cinema-hud">
+          <div class="cinema-timeline" role="tablist" aria-label="Service chapters">
+            <button class="cinema-step is-active" type="button" data-cinema-step><span class="cinema-step__label">01 Craft</span><span class="cinema-step__track"><span class="cinema-step__fill"></span></span></button>
+            <button class="cinema-step" type="button" data-cinema-step><span class="cinema-step__label">02 AI / ML</span><span class="cinema-step__track"><span class="cinema-step__fill"></span></span></button>
+            <button class="cinema-step" type="button" data-cinema-step><span class="cinema-step__label">03 Cloud</span><span class="cinema-step__track"><span class="cinema-step__fill"></span></span></button>
+            <button class="cinema-step" type="button" data-cinema-step><span class="cinema-step__label">04 Automation</span><span class="cinema-step__track"><span class="cinema-step__fill"></span></span></button>
+          </div>
+          <div class="cinema-meta">
+            <span class="cinema-scroll-hint"><span class="cinema-scroll-hint__dot"></span> Scroll to play</span>
+            <span data-cinema-timecode>00:00 / 01:00</span>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <div class="grid grid--3">
-          <article class="card reveal" id="web">
-            <div class="card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h4"/></svg>
-            </div>
-            <h2 class="card__title">Web Development</h2>
-            <p class="card__text">Fast, responsive corporate websites, web applications, and static-first portals engineered for accessibility and SEO.</p>
-            <ul class="card__list">
-              <li>Semantic HTML5, CSS3 & modern JavaScript</li>
-              <li>Mobile-first responsive design systems</li>
-              <li>Core Web Vitals and SEO optimization</li>
-            </ul>
-            <div class="card__meta">
-              <a class="btn btn--ghost btn--sm" href="/contact/?subject=Web%20Development">Inquire →</a>
-            </div>
-          </article>
-
-          <article class="card reveal reveal-delay-1" id="mobile">
-            <div class="card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 18h.01"/></svg>
-            </div>
-            <h2 class="card__title">Mobile App Development</h2>
-            <p class="card__text">Clean, responsive mobile product experiences designed for clarity, smooth touch interactions, and everyday reliability.</p>
-            <ul class="card__list">
-              <li>Cross-platform UI architecture planning</li>
-              <li>Progressive Web Apps (PWA) ready for install</li>
-              <li>Accessible typography & theme support</li>
-            </ul>
-            <div class="card__meta">
-              <a class="btn btn--ghost btn--sm" href="/contact/?subject=Mobile%20App%20Development">Inquire →</a>
-            </div>
-          </article>
-
-          <article class="card reveal reveal-delay-2" id="ai">
-            <div class="card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v1a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4Z"/><path d="M5 12a7 7 0 0 0 14 0"/><path d="M12 19v3M8 22h8"/></svg>
-            </div>
-            <h2 class="card__title">AI and Machine Learning</h2>
-            <p class="card__text">Applied AI concepts and intelligent features focused on solving real user workflows rather than novelty demos.</p>
-            <ul class="card__list">
-              <li>Workflow intelligence & smart search design</li>
-              <li>Prompt & assistant UX architecture</li>
-              <li>Edge-friendly API orchestration patterns</li>
-            </ul>
-            <div class="card__meta">
-              <a class="btn btn--ghost btn--sm" href="/contact/?subject=AI%20and%20Machine%20Learning">Inquire →</a>
-            </div>
-          </article>
-
-          <article class="card reveal" id="cloud">
-            <div class="card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-            </div>
-            <h2 class="card__title">Cloud Solutions</h2>
-            <p class="card__text">Edge-native hosting, serverless functions, and automated deployment pipelines using modern Cloudflare infrastructure.</p>
-            <ul class="card__list">
-              <li>Cloudflare Pages static & hybrid deployment</li>
-              <li>Serverless edge functions (D1 / KV ready)</li>
-              <li>Custom domains, DNS & automated HTTPS</li>
-            </ul>
-            <div class="card__meta">
-              <a class="btn btn--ghost btn--sm" href="/contact/?subject=Cloud%20Solutions">Inquire →</a>
-            </div>
-          </article>
-
-          <article class="card reveal reveal-delay-1" id="ecommerce">
-            <div class="card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 12.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L22 8H6"/></svg>
-            </div>
-            <h2 class="card__title">E-commerce Development</h2>
-            <p class="card__text">Clean online storefronts engineered for rapid product discovery, structured catalogs, and mobile-friendly shopping.</p>
-            <ul class="card__list">
-              <li>Fast, structured product catalog UX</li>
-              <li>Category filtering & responsive product cards</li>
-              <li>SEO-ready storefront page templates</li>
-            </ul>
-            <div class="card__meta">
-              <a class="btn btn--ghost btn--sm" href="/contact/?subject=E-commerce%20Development">Inquire →</a>
-            </div>
-          </article>
-
-          <article class="card reveal reveal-delay-2" id="automation">
-            <div class="card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
-            </div>
-            <h2 class="card__title">Software Automation</h2>
-            <p class="card__text">Eliminate repetitive manual tasks through Git-driven CI/CD pipelines, build automation, and streamlined tooling.</p>
-            <ul class="card__list">
-              <li>Automated GitHub-to-Cloudflare deployments</li>
-              <li>Validation scripts & repeatable workflows</li>
-              <li>Structured data & configuration management</li>
-            </ul>
-            <div class="card__meta">
-              <a class="btn btn--ghost btn--sm" href="/contact/?subject=Software%20Automation">Inquire →</a>
-            </div>
-          </article>
-
-          <article class="card reveal bento-span-12" id="infrastructure" style="grid-column:1 / -1;">
-            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.5rem;">
-              <div style="max-width:44rem;display:flex;flex-direction:column;gap:0.75rem;">
-                <div class="card__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01M10 6.5h8M10 17.5h8"/></svg>
-                </div>
-                <h2 class="card__title">Digital Infrastructure</h2>
-                <p class="card__text">
-                  Security-hardened, globally distributed web foundations with strict HTTP headers, caching strategies, bot mitigation, clean routing, and zero dependence on fragile always-on hardware.
-                </p>
-                <div class="chip-row" style="margin-top:0.25rem;">
-                  <span class="chip">Cloudflare Pages</span>
-                  <span class="chip">HTTP Security Headers</span>
-                  <span class="chip">Turnstile Bot Protection</span>
-                  <span class="chip">Automated SSL/TLS</span>
-                  <span class="chip">Edge Caching</span>
-                </div>
-              </div>
-              <a class="btn btn--primary btn--lg" href="/contact/?subject=Digital%20Infrastructure">Discuss Infrastructure</a>
-            </div>
-          </article>
+        <div class="section-header reveal">
+          <span class="eyebrow">7 Core Disciplines</span>
+          <h2 class="section-title">What we <span class="serif-accent">engineer</span></h2>
         </div>
-      </div>
-    </section>
 
-    <section class="section section--elevated section--bordered">
-      <div class="container">
-        <div class="cta-banner reveal">
-          <span class="eyebrow">Start a Project</span>
-          <h2 class="cta-banner__title">Need a clean, edge-ready solution?</h2>
-          <p class="lead">Share your goals and we will outline a pragmatic, minimal-dependency technical path.</p>
-          <div class="cta-banner__actions">
-            <a class="btn btn--primary btn--lg" href="/contact/">Contact Us</a>
-            <a class="btn btn--secondary btn--lg" href="/technology/">See Our Technology Stack</a>
-          </div>
+        <div class="grid grid--3">
+          <article class="card card--media card-tilt reveal" id="web">
+            <div class="card__media-wrap"><img class="card__media-img" src="/assets/img/hero-backdrop.jpg" alt="Web development refractive visual" loading="lazy" decoding="async"></div>
+            <div class="card__media-body">
+              <h3 class="card__title">Web Development</h3>
+              <p class="card__text">Fast, responsive corporate websites, web applications, and static-first portals engineered for accessibility and SEO.</p>
+              <ul class="card__list"><li>Semantic HTML5, CSS3 & modern JavaScript</li><li>Mobile-first responsive design systems</li><li>Core Web Vitals and SEO optimization</li></ul>
+              <div class="card__meta"><a class="btn btn--ghost btn--sm" href="/contact/?subject=Web%20Development">Inquire →</a></div>
+            </div>
+          </article>
+
+          <article class="card card--media card-tilt reveal reveal-delay-1" id="mobile">
+            <div class="card__media-wrap"><img class="card__media-img" src="/assets/img/mobile-studio.jpg" alt="Mobile app glass slabs" loading="lazy" decoding="async"></div>
+            <div class="card__media-body">
+              <h3 class="card__title">Mobile App Development</h3>
+              <p class="card__text">Clean, responsive mobile product experiences designed for clarity, smooth touch interactions, and everyday reliability.</p>
+              <ul class="card__list"><li>Cross-platform UI architecture planning</li><li>Progressive Web Apps (PWA) ready for install</li><li>Accessible typography & theme support</li></ul>
+              <div class="card__meta"><a class="btn btn--ghost btn--sm" href="/contact/?subject=Mobile%20App%20Development">Inquire →</a></div>
+            </div>
+          </article>
+
+          <article class="card card--media card-tilt reveal reveal-delay-2" id="ai">
+            <div class="card__media-wrap"><img class="card__media-img" src="/assets/img/ai-neural.jpg" alt="Crystal neural network" loading="lazy" decoding="async"></div>
+            <div class="card__media-body">
+              <h3 class="card__title">AI and Machine Learning</h3>
+              <p class="card__text">Applied AI concepts and intelligent features focused on solving real user workflows rather than novelty demos.</p>
+              <ul class="card__list"><li>Workflow intelligence & smart search design</li><li>Prompt & assistant UX architecture</li><li>Edge-friendly API orchestration patterns</li></ul>
+              <div class="card__meta"><a class="btn btn--ghost btn--sm" href="/contact/?subject=AI%20and%20Machine%20Learning">Inquire →</a></div>
+            </div>
+          </article>
+
+          <article class="card card--media card-tilt reveal" id="cloud">
+            <div class="card__media-wrap"><img class="card__media-img" src="/assets/img/cloud-horizon.jpg" alt="Cloud monolith horizon" loading="lazy" decoding="async"></div>
+            <div class="card__media-body">
+              <h3 class="card__title">Cloud Solutions</h3>
+              <p class="card__text">Edge-native hosting, serverless functions, and automated deployment pipelines using modern Cloudflare infrastructure.</p>
+              <ul class="card__list"><li>Cloudflare Pages & Workers Static Assets</li><li>Serverless edge APIs (D1 / KV ready)</li><li>Custom domains, DNS & automated HTTPS</li></ul>
+              <div class="card__meta"><a class="btn btn--ghost btn--sm" href="/contact/?subject=Cloud%20Solutions">Inquire →</a></div>
+            </div>
+          </article>
+
+          <article class="card card--media card-tilt reveal reveal-delay-1" id="ecommerce">
+            <div class="card__media-wrap"><img class="card__media-img" src="/assets/img/vkshop-cinema.jpg" alt="E-commerce glass prisms" loading="lazy" decoding="async"></div>
+            <div class="card__media-body">
+              <h3 class="card__title">E-commerce Development</h3>
+              <p class="card__text">Clean online storefronts engineered for rapid product discovery, structured catalogs, and mobile-friendly shopping.</p>
+              <ul class="card__list"><li>Fast, structured product catalog UX</li><li>Category filtering & responsive product cards</li><li>SEO-ready storefront page templates</li></ul>
+              <div class="card__meta"><a class="btn btn--ghost btn--sm" href="/contact/?subject=E-commerce%20Development">Inquire →</a></div>
+            </div>
+          </article>
+
+          <article class="card card--media card-tilt reveal reveal-delay-2" id="automation">
+            <div class="card__media-wrap"><img class="card__media-img" src="/assets/img/automation-core.jpg" alt="Software automation gyroscope" loading="lazy" decoding="async"></div>
+            <div class="card__media-body">
+              <h3 class="card__title">Software Automation</h3>
+              <p class="card__text">Eliminate repetitive manual tasks through Git-driven CI/CD pipelines, build automation, and streamlined tooling.</p>
+              <ul class="card__list"><li>Automated GitHub-to-Cloudflare deployments</li><li>Validation scripts & repeatable workflows</li><li>Structured data & configuration management</li></ul>
+              <div class="card__meta"><a class="btn btn--ghost btn--sm" href="/contact/?subject=Software%20Automation">Inquire →</a></div>
+            </div>
+          </article>
+
+          <article class="showcase-card reveal" id="infrastructure" style="grid-column:1 / -1;min-height:380px;">
+            <img class="showcase-card__media" data-parallax="22" src="/assets/img/edge-globe.jpg" alt="Digital edge infrastructure sphere" loading="lazy" decoding="async">
+            <div class="showcase-card__overlay" aria-hidden="true"></div>
+            <div class="showcase-card__body" style="max-width:44rem;">
+              <span class="cinema-chapter__eyebrow">07 / Core Foundation</span>
+              <h3 class="showcase-card__title">Digital Infrastructure</h3>
+              <p class="showcase-card__desc">Security-hardened, globally distributed web foundations with strict HTTP headers, caching strategies, bot mitigation, clean routing, and zero dependence on fragile always-on hardware.</p>
+              <div class="chip-row">
+                <span class="chip">Cloudflare Edge</span>
+                <span class="chip">CSP & HSTS</span>
+                <span class="chip">Turnstile</span>
+                <span class="chip">Automated SSL/TLS</span>
+              </div>
+              <div class="cinema-chapter__actions">
+                <a class="btn btn--primary" href="/contact/?subject=Digital%20Infrastructure">Discuss Infrastructure →</a>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -252,8 +256,8 @@
             </svg>
             <span class="brand__name">VDNET <span class="brand__suffix">Technologies</span></span>
           </a>
-          <p class="footer-tagline">Connecting Ideas. Creating Technology. Software development, artificial intelligence, cloud computing, and digital products.</p>
-          <span class="infra-pill">Hosted on Cloudflare Pages</span>
+          <p class="footer-tagline">Connecting Ideas. Creating Technology. Cuddalore, Tamil Nadu, India.</p>
+          <span class="infra-pill">Hosted on Cloudflare</span>
         </div>
         <div class="footer-col">
           <h3>Company</h3>

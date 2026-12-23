@@ -108,30 +108,37 @@ document.addEventListener("DOMContentLoaded", () => {
             )}</span>`;
 
         return `
-        <article class="card" id="${escape(p.id)}">
-          <div class="product-card__head">
-            <img class="product-card__logo" src="${escape(p.logo)}" alt="${escape(p.name)} logo" width="52" height="52" loading="lazy" decoding="async">
-            <span class="badge badge--dot badge--${escape(p.statusKey)}">${escape(p.status)}</span>
-          </div>
-          <div>
-            <div class="product-card__category">${escape(p.category)}</div>
-            <h2 class="card__title" style="margin-top:0.25rem;">${escape(p.name)}</h2>
-          </div>
-          <p class="card__text">${escape(p.shortDescription)}</p>
-          <ul class="card__list">
-            ${(p.features || [])
-              .slice(0, 3)
-              .map((f) => `<li>${escape(f)}</li>`)
-              .join("")}
-          </ul>
-          <div class="chip-row" aria-label="Technology focus">
-            ${(p.techFocus || []).map((t) => `<span class="chip">${escape(t)}</span>`).join("")}
-          </div>
-          <div class="product-card__actions">
-            <button type="button" class="btn btn--primary btn--sm" data-open-product="${escape(p.id)}">
-              View Details
-            </button>
-            ${linkHtml}
+        <article class="card card--media card-tilt" id="${escape(p.id)}">
+          ${
+            p.coverImage
+              ? `<div class="card__media-wrap"><img class="card__media-img" src="${escape(p.coverImage)}" alt="${escape(p.name)} showcase" loading="lazy" decoding="async"></div>`
+              : ""
+          }
+          <div class="card__media-body">
+            <div class="product-card__head">
+              <img class="product-card__logo" src="${escape(p.logo)}" alt="${escape(p.name)} logo" width="52" height="52" loading="lazy" decoding="async">
+              <span class="badge badge--dot badge--${escape(p.statusKey)}">${escape(p.status)}</span>
+            </div>
+            <div>
+              <div class="product-card__category">${escape(p.category)}</div>
+              <h2 class="card__title" style="margin-top:0.25rem;">${escape(p.name)}</h2>
+            </div>
+            <p class="card__text">${escape(p.shortDescription)}</p>
+            <ul class="card__list">
+              ${(p.features || [])
+                .slice(0, 3)
+                .map((f) => `<li>${escape(f)}</li>`)
+                .join("")}
+            </ul>
+            <div class="chip-row" aria-label="Technology focus">
+              ${(p.techFocus || []).map((t) => `<span class="chip">${escape(t)}</span>`).join("")}
+            </div>
+            <div class="product-card__actions">
+              <button type="button" class="btn btn--primary btn--sm" data-open-product="${escape(p.id)}">
+                View Details
+              </button>
+              ${linkHtml}
+            </div>
           </div>
         </article>`;
       })
@@ -180,6 +187,11 @@ document.addEventListener("DOMContentLoaded", () => {
           )}</button>`;
 
       modalBody.innerHTML = `
+        ${
+          product.coverImage
+            ? `<img class="modal__cover" src="${escape(product.coverImage)}" alt="${escape(product.name)} showcase" loading="lazy">`
+            : ""
+        }
         <div class="modal__header">
           <img class="modal__logo" src="${escape(product.logo)}" alt="${escape(product.name)} logo" width="64" height="64">
           <div>

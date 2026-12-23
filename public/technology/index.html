@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Technology — VDNET Technologies</title>
-  <meta name="description" content="Explore the technologies, edge-native Cloudflare Pages architecture, security controls, and engineering capabilities powering VDNET Technologies.">
+  <meta name="description" content="Explore the technologies, edge-native Cloudflare architecture, security controls, and engineering capabilities powering VDNET Technologies.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#07080b">
   <link rel="canonical" href="https://vdnet.in/technology/">
@@ -27,7 +27,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="/assets/img/edge-globe.jpg" fetchpriority="high">
 
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
@@ -36,7 +37,7 @@
   <link rel="stylesheet" href="/assets/css/cinema.css">
   <script src="/assets/js/theme.js"></script>
 </head>
-<body>
+<body class="has-cinema">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header" role="banner">
@@ -88,109 +89,113 @@
   </div>
 
   <main id="main-content">
-    <section class="page-hero">
-      <div class="grid-bg" aria-hidden="true"></div>
-      <div class="page-hero__glow" aria-hidden="true"></div>
-      <div class="container page-hero__inner">
-        <span class="eyebrow">Technology & Architecture</span>
-        <h1 class="page-hero__title">Engineered for the edge. Designed for longevity.</h1>
-        <p class="lead">
-          Every VDNET platform starts with lean, standard web technologies deployed through Cloudflare's global network — eliminating unnecessary backend servers and operational friction.
-        </p>
-      </div>
-    </section>
+    <!-- 3-Chapter Pinned 4K Architecture Theater -->
+    <section class="cinema-section cinema-section--3" data-cinema-section data-cinema-palette="cyan" aria-label="Technology Architecture Film">
+      <div class="cinema-sticky">
+        <div class="cinema-media" aria-hidden="true">
+          <img class="cinema-bg is-initial" data-cinema-bg src="/assets/img/edge-globe.jpg" alt="" fetchpriority="high" decoding="async">
+          <img class="cinema-bg" data-cinema-bg src="/assets/img/automation-core.jpg" alt="" decoding="async">
+          <img class="cinema-bg" data-cinema-bg src="/assets/img/cloud-horizon.jpg" alt="" decoding="async">
+        </div>
+        <div class="cinema-scrim" aria-hidden="true"></div>
+        <canvas class="cinema-canvas" aria-hidden="true"></canvas>
 
-    <!-- Architecture Diagram -->
-    <section class="section">
-      <div class="container">
-        <article class="showcase-card reveal" style="min-height:460px;">
-          <img class="showcase-card__media" data-parallax="24" src="/assets/img/edge-globe.jpg" alt="Global fiber-optic edge network sphere" loading="lazy" decoding="async">
-          <div class="showcase-card__overlay" aria-hidden="true"></div>
-          <div class="showcase-card__body" style="max-width:46rem;">
-            <span class="cinema-chapter__eyebrow">Deployment Flow</span>
-            <h2 class="showcase-card__title" style="font-size:clamp(1.75rem, 1.35rem + 1.5vw, 2.6rem);">Zero-server GitHub-to-Cloudflare pipeline</h2>
-            <p class="showcase-card__desc">
-              Code changes pushed to GitHub automatically deploy globally across Cloudflare's edge network. Static assets serve directly from edge caches, while API routes execute inside isolated edge workers.
-            </p>
-            <div class="arch-visual" style="background:rgba(7,10,16,0.68);border-color:rgba(255,255,255,0.14);backdrop-filter:blur(10px);" aria-label="Deployment architecture pipeline">
-              <span class="arch-node" style="background:rgba(15,23,42,0.85);border-color:rgba(255,255,255,0.14);color:#f8fafc;">GitHub</span>
-              <span class="arch-arrow" style="color:#67e8f9;" aria-hidden="true">→</span>
-              <span class="arch-node" style="background:rgba(15,23,42,0.85);border-color:rgba(255,255,255,0.14);color:#f8fafc;">Wrangler CI</span>
-              <span class="arch-arrow" style="color:#67e8f9;" aria-hidden="true">→</span>
-              <span class="arch-node" style="background:rgba(15,23,42,0.85);border-color:rgba(255,255,255,0.14);color:#f8fafc;">Global Edge CDN</span>
-              <span class="arch-arrow" style="color:#67e8f9;" aria-hidden="true">→</span>
-              <span class="arch-node" style="background:rgba(15,23,42,0.85);border-color:rgba(255,255,255,0.14);color:#f8fafc;">/api/contact</span>
+        <div class="container cinema-content">
+          <div class="cinema-chapters">
+            <div class="cinema-chapter is-active" data-cinema-chapter>
+              <span class="cinema-chapter__eyebrow">01 / Edge-Native Delivery</span>
+              <h1 class="cinema-chapter__title">
+                Engineered for the <span class="serif-accent text-gradient">edge.</span>
+              </h1>
+              <p class="cinema-chapter__desc">
+                Zero external backends, zero VPS servers. Static assets stream straight from Cloudflare's global CDN with HTTP/3 and automated TLS.
+              </p>
+            </div>
+
+            <div class="cinema-chapter" data-cinema-chapter>
+              <span class="cinema-chapter__eyebrow">02 / Deployment Core</span>
+              <h2 class="cinema-chapter__title">
+                Every push ships <span class="serif-accent text-gradient">globally.</span>
+              </h2>
+              <p class="cinema-chapter__desc">
+                GitHub connects directly to Wrangler CI, compiling edge workers and static assets together into one atomic deployment.
+              </p>
+            </div>
+
+            <div class="cinema-chapter" data-cinema-chapter>
+              <span class="cinema-chapter__eyebrow cinema-chapter__eyebrow--blue">03 / Security Hardened</span>
+              <h2 class="cinema-chapter__title">
+                Strict by <span class="serif-accent text-gradient">default.</span>
+              </h2>
+              <p class="cinema-chapter__desc">
+                Locked Content-Security-Policy, HSTS, honeypot filtering, and optional Cloudflare Turnstile protect every endpoint.
+              </p>
             </div>
           </div>
-        </article>
+        </div>
+
+        <div class="container cinema-hud">
+          <div class="cinema-timeline" role="tablist" aria-label="Architecture chapters">
+            <button class="cinema-step is-active" type="button" data-cinema-step><span class="cinema-step__label">01 Edge</span><span class="cinema-step__track"><span class="cinema-step__fill"></span></span></button>
+            <button class="cinema-step" type="button" data-cinema-step><span class="cinema-step__label">02 CI / CD</span><span class="cinema-step__track"><span class="cinema-step__fill"></span></span></button>
+            <button class="cinema-step" type="button" data-cinema-step><span class="cinema-step__label">03 Security</span><span class="cinema-step__track"><span class="cinema-step__fill"></span></span></button>
+          </div>
+          <div class="cinema-meta">
+            <span class="cinema-scroll-hint"><span class="cinema-scroll-hint__dot"></span> Scroll to play</span>
+            <span data-cinema-timecode>00:00 / 01:00</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Capabilities Bento -->
-    <section class="section section--elevated section--bordered">
+    <section class="section">
       <div class="container">
         <div class="section-header reveal">
           <span class="eyebrow">Engineering Stack</span>
-          <h2 class="section-title">Core technologies & capabilities</h2>
-          <p class="section-subtitle">Deliberate choices prioritizing browser standards, speed, accessibility, and zero vendor lock-in.</p>
+          <h2 class="section-title">Core technologies & <span class="serif-accent">capabilities</span></h2>
         </div>
 
         <div class="bento-grid">
-          <article class="card bento-span-6 reveal">
+          <article class="card card-tilt bento-span-6 reveal">
             <h3 class="card__title">Front-End Standards</h3>
             <p class="card__text">Zero-bloat static markup with custom CSS design tokens, fluid responsive grids, semantic HTML5 landmarks, and modular vanilla JavaScript.</p>
             <div class="chip-row">
               <span class="chip">HTML5</span>
-              <span class="chip">CSS3 Custom Properties</span>
-              <span class="chip">Modern ES JavaScript</span>
-              <span class="chip">SVG Vector Graphics</span>
+              <span class="chip">CSS3 Tokens</span>
+              <span class="chip">ES JavaScript</span>
+              <span class="chip">SVG Vector Art</span>
               <span class="chip">Web App Manifest</span>
             </div>
           </article>
 
-          <article class="card bento-span-6 reveal reveal-delay-1">
+          <article class="card card-tilt bento-span-6 reveal reveal-delay-1">
             <h3 class="card__title">Edge Hosting & Serverless</h3>
-            <p class="card__text">Hosted 100% inside the Cloudflare ecosystem with automated TLS, HTTP/3, smart cache headers, and optional serverless functions.</p>
+            <p class="card__text">Hosted 100% inside the Cloudflare ecosystem with automated TLS, HTTP/3, smart cache headers, and isolated edge worker APIs.</p>
             <div class="chip-row">
-              <span class="chip">Cloudflare Pages</span>
-              <span class="chip">Pages Functions</span>
-              <span class="chip">Cloudflare D1 (Optional)</span>
-              <span class="chip">Cloudflare KV (Optional)</span>
-              <span class="chip">Send Email Binding</span>
+              <span class="chip">Cloudflare Workers</span>
+              <span class="chip">Static Assets</span>
+              <span class="chip">Cloudflare D1</span>
+              <span class="chip">Cloudflare KV</span>
+              <span class="chip">Send Email</span>
             </div>
           </article>
 
-          <article class="card bento-span-4 reveal">
+          <article class="card card-tilt bento-span-4 reveal">
             <h3 class="card__title">Security Hardening</h3>
-            <p class="card__text">Strict response headers via <span class="code-pill">_headers</span>, server-side input validation, honeypot spam traps, and optional Cloudflare Turnstile.</p>
-            <div class="chip-row">
-              <span class="chip">CSP</span>
-              <span class="chip">HSTS</span>
-              <span class="chip">Turnstile</span>
-              <span class="chip">X-Content-Type-Options</span>
-            </div>
+            <p class="card__text">Strict headers via <span class="code-pill">_headers</span>, server-side input validation, honeypot spam traps, and optional Turnstile.</p>
+            <div class="chip-row"><span class="chip">CSP</span><span class="chip">HSTS</span><span class="chip">Turnstile</span></div>
           </article>
 
-          <article class="card bento-span-4 reveal reveal-delay-1">
+          <article class="card card-tilt bento-span-4 reveal reveal-delay-1">
             <h3 class="card__title">SEO & Discoverability</h3>
-            <p class="card__text">Every route ships real pre-rendered HTML with canonical links, Open Graph previews, Twitter Cards, XML sitemap, and structured JSON-LD data.</p>
-            <div class="chip-row">
-              <span class="chip">Open Graph</span>
-              <span class="chip">Twitter Cards</span>
-              <span class="chip">JSON-LD</span>
-              <span class="chip">Sitemap.xml</span>
-            </div>
+            <p class="card__text">Every route ships real pre-rendered HTML with canonical links, Open Graph, Twitter Cards, sitemap, and JSON-LD.</p>
+            <div class="chip-row"><span class="chip">Open Graph</span><span class="chip">JSON-LD</span><span class="chip">Sitemap</span></div>
           </article>
 
-          <article class="card bento-span-4 reveal reveal-delay-2">
-            <h3 class="card__title">Performance & UX</h3>
-            <p class="card__text">No heavy runtime bundles, lazy media decoding, reduced-motion compliance, dark/light theme persistence, and keyboard-accessible controls.</p>
-            <div class="chip-row">
-              <span class="chip">Zero Dependencies</span>
-              <span class="chip">Lazy Loading</span>
-              <span class="chip">WCAG Focus States</span>
-              <span class="chip">Reduced Motion</span>
-            </div>
+          <article class="card card-tilt bento-span-4 reveal reveal-delay-2">
+            <h3 class="card__title">60fps Cinema Engine</h3>
+            <p class="card__text">Lerped <span class="code-pill">rAF</span> scroll scrubbing, Ken Burns dolly motion, lazy decoding, and full <span class="code-pill">prefers-reduced-motion</span> safety.</p>
+            <div class="chip-row"><span class="chip">Zero Dependencies</span><span class="chip">Lazy Load</span><span class="chip">WCAG Focus</span></div>
           </article>
         </div>
       </div>
@@ -198,11 +203,13 @@
 
     <section class="section section--bordered">
       <div class="container">
-        <div class="cta-banner reveal">
-          <span class="eyebrow">Architecture Inquiries</span>
-          <h2 class="cta-banner__title">Planning a fast, low-maintenance web platform?</h2>
+        <div class="cta-banner cta-banner--cinema reveal">
+          <img class="cta-banner__bg" data-parallax="20" src="/assets/img/about-vision.jpg" alt="" loading="lazy" decoding="async">
+          <div class="cta-banner__scrim" aria-hidden="true"></div>
+          <span class="eyebrow" style="color:#67e8f9;">Architecture Inquiries</span>
+          <h2 class="cta-banner__title">Planning a fast, low-maintenance <span class="serif-accent">platform?</span></h2>
           <div class="cta-banner__actions">
-            <a class="btn btn--primary btn--lg" href="/contact/?subject=Technology%20Architecture">Talk to Us</a>
+            <a class="btn btn--primary btn--lg" href="/contact/?subject=Technology%20Architecture">Talk to Us →</a>
             <a class="btn btn--secondary btn--lg" href="/products/">Explore Products</a>
           </div>
         </div>
@@ -223,8 +230,8 @@
             </svg>
             <span class="brand__name">VDNET <span class="brand__suffix">Technologies</span></span>
           </a>
-          <p class="footer-tagline">Connecting Ideas. Creating Technology. Software development, artificial intelligence, cloud computing, and digital products.</p>
-          <span class="infra-pill">Hosted on Cloudflare Pages</span>
+          <p class="footer-tagline">Connecting Ideas. Creating Technology. Cuddalore, Tamil Nadu, India.</p>
+          <span class="infra-pill">Hosted on Cloudflare</span>
         </div>
         <div class="footer-col">
           <h3>Company</h3>

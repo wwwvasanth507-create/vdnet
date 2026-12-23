@@ -2,14 +2,13 @@
  * VDNET Technologies — Central Product Directory Data
  * --------------------------------------------------------------------------
  * Add future VDNET products by appending a new object to this array.
- * Every product renders automatically on the Products page and featured
- * products appear on the Home page.
  */
 window.VDNET_PRODUCTS = [
   {
     id: "vkshop",
     name: "VKShop",
     logo: "/assets/img/logos/vkshop.svg",
+    coverImage: "/assets/img/vkshop-cinema.jpg",
     category: "E-Commerce",
     status: "Live",
     statusKey: "live",
@@ -33,6 +32,7 @@ window.VDNET_PRODUCTS = [
     id: "lumina",
     name: "Lumina",
     logo: "/assets/img/logos/lumina.svg",
+    coverImage: "/assets/img/lumina-cinema.jpg",
     category: "Streaming & Entertainment",
     status: "Live",
     statusKey: "live",
@@ -50,6 +50,6 @@ window.VDNET_PRODUCTS = [
     ],
     techFocus: ["OTT Streaming", "Media UI", "Cloudflare Workers", "Responsive Web"],
     websiteUrl: "https://vk.720725115113.workers.dev/",
-    websiteLabel: "Visit Lumina"
+    websiteLabel: "Launch Lumina"
   }
 ];

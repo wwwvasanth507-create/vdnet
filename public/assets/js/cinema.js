@@ -1,18 +1,25 @@
 /**
- * VDNET Technologies — 60fps Scroll-Scrubbed 4K Cinema Engine
+ * VDNET Technologies — Multi-Theater 60fps Scroll-Scrubbed 4K Cinema Engine
  * --------------------------------------------------------------------------
- * Apple-keynote style lerped scroll interpolation driving:
- *  - Global hairline scroll progress rail
- *  - Pinned 4-chapter 4K Scroll Theater (media camera-dolly + crossfade +
- *    blur-to-focus typography pulls + clickable chapter scrubber + timecode)
- *  - Real-time optical light-beam & edge-orbital Canvas synced to scroll speed
- *  - Subtle scroll parallax on showcase imagery ([data-parallax])
- *  - Smooth 3D perspective tilt on .card-tilt elements
- * Zero external dependencies. Fully respects prefers-reduced-motion.
+ * Drives ANY number of independent [data-cinema-section] theaters per page:
+ *  - Smooth lerped scroll progress per theater (zero jitter, forward & reverse)
+ *  - Cross-fading Ken Burns camera dolly + optical blur-focus pull typography
+ *  - Real-time anamorphic lens flare, orbital rings & velocity-streak particles
+ *    with custom color palettes (data-cinema-palette="cyan|violet|gold|emerald")
+ *  - Clickable chapter scrubber timeline & live timecode (00:00 / 01:00)
+ *  - Global top scroll progress bar, subtle film grain, [data-parallax] depth,
+ *    and 3D perspective tilt hover (.card-tilt)
  */
 (function () {
   const prefersReduced =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const PALETTES = {
+    cyan: { c1: [56, 189, 248], c2: [236, 72, 153] },
+    violet: { c1: [167, 139, 250], c2: [236, 72, 153] },
+    gold: { c1: [56, 189, 248], c2: [245, 158, 11] },
+    emerald: { c1: [16, 185, 129], c2: [56, 189, 248] }
+  };
 
   function lerp(a, b, t) {
     return a + (b - a) * t;
@@ -20,22 +27,21 @@
   function clamp(v, min = 0, max = 1) {
     return Math.max(min, Math.min(max, v));
   }
-  function smoothstep(edge0, edge1, x) {
-    const t = clamp((x - edge0) / (edge1 - edge0));
+  function smoothstep(e0, e1, x) {
+    const t = clamp((x - e0) / (e1 - e0));
     return t * t * (3 - 2 * t);
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    /* ---------- Top Scroll Progress Bar ---------- */
-    let progressBar = document.querySelector(".scroll-progress");
-    if (!progressBar && !prefersReduced) {
-      progressBar = document.createElement("div");
-      progressBar.className = "scroll-progress";
-      progressBar.setAttribute("aria-hidden", "true");
-      document.body.appendChild(progressBar);
+    /* Top Scroll Progress Rail */
+    if (!prefersReduced && !document.querySelector(".scroll-progress")) {
+      const bar = document.createElement("div");
+      bar.className = "scroll-progress";
+      bar.setAttribute("aria-hidden", "true");
+      document.body.appendChild(bar);
     }
 
-    /* ---------- Subtle Cinema Film Grain ---------- */
+    /* Subtle Cinema Film Grain */
     if (!prefersReduced && !document.querySelector(".film-grain")) {
       const grain = document.createElement("div");
       grain.className = "film-grain";
@@ -45,120 +51,118 @@
 
     if (prefersReduced) return;
 
-    const cinemaSection = document.querySelector("[data-cinema-section]");
-    const bgs = cinemaSection ? Array.from(cinemaSection.querySelectorAll("[data-cinema-bg]")) : [];
-    const chapters = cinemaSection
-      ? Array.from(cinemaSection.querySelectorAll("[data-cinema-chapter]"))
-      : [];
-    const stepBtns = cinemaSection
-      ? Array.from(cinemaSection.querySelectorAll("[data-cinema-step]"))
-      : [];
-    const stepFills = stepBtns.map((btn) => btn.querySelector(".cinema-step__fill"));
-    const timecodeEl = cinemaSection?.querySelector("[data-cinema-timecode]");
-    const canvas = cinemaSection?.querySelector("#cinema-canvas");
-    const ctx = canvas ? canvas.getContext("2d") : null;
+    const progressBar = document.querySelector(".scroll-progress");
     const parallaxEls = Array.from(document.querySelectorAll("[data-parallax]"));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    /* Clickable chapter scrubbers */
-    stepBtns.forEach((btn, i) => {
-      btn.addEventListener("click", () => {
-        if (!cinemaSection) return;
-        const maxScroll = Math.max(1, cinemaSection.offsetHeight - window.innerHeight);
-        const chapterCenter = (i + 0.36) / stepBtns.length;
-        const targetY = cinemaSection.offsetTop + maxScroll * chapterCenter;
-        window.scrollTo({ top: targetY, behavior: "smooth" });
+    /* Build independent controller state for each [data-cinema-section] */
+    const theaters = Array.from(document.querySelectorAll("[data-cinema-section]")).map((el) => {
+      const bgs = Array.from(el.querySelectorAll("[data-cinema-bg]"));
+      const chapters = Array.from(el.querySelectorAll("[data-cinema-chapter]"));
+      const stepBtns = Array.from(el.querySelectorAll("[data-cinema-step]"));
+      const stepFills = stepBtns.map((b) => b.querySelector(".cinema-step__fill"));
+      const timecodeEl = el.querySelector("[data-cinema-timecode]");
+      const canvas = el.querySelector(".cinema-canvas");
+      const ctx = canvas ? canvas.getContext("2d") : null;
+      const pal = PALETTES[el.dataset.cinemaPalette] || PALETTES.cyan;
+
+      const motes = Array.from({ length: 38 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 0.9 + Math.random() * 2.1,
+        depth: 0.4 + Math.random() * 0.9,
+        phase: Math.random() * 6.28
+      }));
+
+      stepBtns.forEach((btn, i) => {
+        btn.addEventListener("click", () => {
+          const maxScroll = Math.max(1, el.offsetHeight - window.innerHeight);
+          const center = (i + 0.36) / Math.max(1, stepBtns.length);
+          const top = el.getBoundingClientRect().top + window.scrollY + maxScroll * center;
+          window.scrollTo({ top, behavior: "smooth" });
+        });
       });
+
+      const obj = {
+        el, bgs, chapters, stepBtns, stepFills, timecodeEl,
+        canvas, ctx, pal, motes,
+        cw: 0, ch: 0,
+        target: 0, current: 0, prev: 0,
+        inView: true
+      };
+
+      return obj;
     });
 
-    /* Canvas sizing */
-    let cw = 0;
-    let ch = 0;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const motes = Array.from({ length: 42 }, () => ({
-      x: Math.random(),
-      y: Math.random(),
-      r: 0.9 + Math.random() * 2.1,
-      speed: 0.04 + Math.random() * 0.14,
-      depth: 0.4 + Math.random() * 0.9,
-      hue: Math.random()
-    }));
-
-    function resizeCanvas() {
-      if (!canvas) return;
-      cw = canvas.clientWidth;
-      ch = canvas.clientHeight;
-      canvas.width = Math.max(1, Math.floor(cw * dpr));
-      canvas.height = Math.max(1, Math.floor(ch * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    function resizeAll() {
+      for (const t of theaters) {
+        if (!t.canvas || !t.ctx) continue;
+        t.cw = t.canvas.clientWidth;
+        t.ch = t.canvas.clientHeight;
+        t.canvas.width = Math.max(1, Math.floor(t.cw * dpr));
+        t.canvas.height = Math.max(1, Math.floor(t.ch * dpr));
+        t.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
     }
-    resizeCanvas();
-    window.addEventListener("resize", resizeCanvas, { passive: true });
+    resizeAll();
+    window.addEventListener("resize", resizeAll, { passive: true });
 
-    /* State with smooth inertial interpolation */
-    const state = {
-      docTarget: 0,
-      docCurrent: 0,
-      cinTarget: 0,
-      cinCurrent: 0,
-      prevCin: 0,
-      lastTime: performance.now(),
-      running: true
-    };
+    let docTarget = 0;
+    let docCurrent = 0;
 
-    function readTargets() {
+    function readScroll() {
       const docMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      state.docTarget = clamp(window.scrollY / docMax);
+      docTarget = clamp(window.scrollY / docMax);
+      const vh = window.innerHeight;
 
-      if (cinemaSection) {
-        const rect = cinemaSection.getBoundingClientRect();
-        const max = Math.max(1, cinemaSection.offsetHeight - window.innerHeight);
-        state.cinTarget = clamp(-rect.top / max);
+      for (const t of theaters) {
+        const rect = t.el.getBoundingClientRect();
+        const max = Math.max(1, t.el.offsetHeight - vh);
+        t.target = clamp(-rect.top / max);
+        t.inView = rect.bottom > -240 && rect.top < vh + 240;
       }
     }
 
-    window.addEventListener("scroll", readTargets, { passive: true });
-    window.addEventListener("resize", readTargets, { passive: true });
-    readTargets();
+    window.addEventListener("scroll", readScroll, { passive: true });
+    window.addEventListener("resize", readScroll, { passive: true });
+    readScroll();
 
-    /* Draw real-time optical light rings + volumetric particles on pinned canvas */
-    function drawCinemaCanvas(p, velocity, timeSec) {
-      if (!ctx || !cw || !ch) return;
+    function drawTheaterCanvas(t, p, velocity, timeSec) {
+      if (!t.ctx || !t.cw || !t.ch) return;
+      const ctx = t.ctx;
+      const cw = t.cw;
+      const ch = t.ch;
       ctx.clearRect(0, 0, cw, ch);
 
       const cx = cw * lerp(0.68, 0.56, p);
       const cy = ch * lerp(0.46, 0.52, Math.sin(p * Math.PI));
 
-      // Interpolate optical accent color across the 4 movie chapters
-      // 0: cyan/blue, 0.35: cobalt, 0.65: violet/pink, 1: cyan/emerald
-      let r = 56, g = 189, b = 248;
-      if (p > 0.48 && p < 0.8) {
-        const t = smoothstep(0.48, 0.66, p) * (1 - smoothstep(0.68, 0.82, p));
-        r = Math.round(lerp(56, 236, t));
-        g = Math.round(lerp(189, 72, t));
-        b = Math.round(lerp(248, 153, t));
-      }
+      const blend = smoothstep(0.38, 0.62, p) * (1 - smoothstep(0.72, 0.9, p));
+      const r = Math.round(lerp(t.pal.c1[0], t.pal.c2[0], blend));
+      const g = Math.round(lerp(t.pal.c1[1], t.pal.c2[1], blend));
+      const b = Math.round(lerp(t.pal.c1[2], t.pal.c2[2], blend));
 
-      // Soft anamorphic horizontal lens flare driven by scroll progress
-      const flareAlpha = 0.08 + Math.min(0.22, Math.abs(velocity) * 8);
-      const flareGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(cw, ch) * 0.45);
-      flareGrad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${flareAlpha})`);
-      flareGrad.addColorStop(0.4, `rgba(${r}, ${g}, ${b}, ${flareAlpha * 0.25})`);
-      flareGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
-      ctx.fillStyle = flareGrad;
+      // Anamorphic optical flare responding to scroll velocity
+      const alpha = 0.08 + Math.min(0.22, Math.abs(velocity) * 8.5);
+      const flare = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(cw, ch) * 0.45);
+      flare.addColorStop(0, `rgba(${r},${g},${b},${alpha})`);
+      flare.addColorStop(0.42, `rgba(${r},${g},${b},${alpha * 0.25})`);
+      flare.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = flare;
       ctx.fillRect(0, 0, cw, ch);
 
-      // Expanding precision orbital rings (scrub like camera aperture iris)
-      const baseRadius = Math.min(cw, ch) * 0.22;
+      // Expanding orbital iris rings
+      const baseR = Math.min(cw, ch) * 0.22;
       for (let i = 0; i < 3; i++) {
         const phase = (p * 1.45 + i * 0.34) % 1.25;
-        const rad = baseRadius * (0.55 + phase * 1.75);
-        const alpha = (1 - smoothstep(0.55, 1.2, phase)) * 0.16;
-        if (alpha <= 0.005) continue;
+        const rad = baseR * (0.55 + phase * 1.75);
+        const ra = (1 - smoothstep(0.55, 1.2, phase)) * 0.16;
+        if (ra <= 0.005) continue;
 
         ctx.save();
         ctx.translate(cx, cy);
-        ctx.rotate(timeSec * (i % 2 === 0 ? 0.04 : -0.03) + p * (i + 1) * 0.8);
-        ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
+        ctx.rotate(timeSec * (i % 2 === 0 ? 0.04 : -0.03) + p * (i + 1) * 0.85);
+        ctx.strokeStyle = `rgba(${r},${g},${b},${ra})`;
         ctx.lineWidth = i === 0 ? 1.4 : 0.9;
         ctx.setLineDash(i === 1 ? [6, 10] : []);
         ctx.beginPath();
@@ -167,14 +171,13 @@
         ctx.restore();
       }
 
-      // Floating depth-parallax dust motes with velocity streak effect
+      // Depth-parallax luminous dust motes with velocity streaks
       const streak = Math.min(28, velocity * 420);
-      for (const m of motes) {
+      for (const m of t.motes) {
         const mx = ((m.x + timeSec * 0.006 * m.depth) % 1) * cw;
-        const my = ((m.y - p * 0.65 * m.depth + timeSec * 0.004) % 1 + 1) % 1 * ch;
-        const alpha = (0.18 + 0.35 * m.depth) * (0.7 + 0.3 * Math.sin(timeSec + m.hue * 6.28));
-
-        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
+        const my = (((m.y - p * 0.65 * m.depth + timeSec * 0.004) % 1) + 1) % 1 * ch;
+        const ma = (0.16 + 0.34 * m.depth) * (0.7 + 0.3 * Math.sin(timeSec + m.phase));
+        ctx.fillStyle = `rgba(${r},${g},${b},${ma})`;
         if (Math.abs(streak) > 1.5) {
           ctx.fillRect(mx, my, m.r, Math.max(m.r, Math.abs(streak) * m.depth));
         } else {
@@ -185,32 +188,30 @@
       }
     }
 
-    function updateCinemaDOM(p) {
-      if (!cinemaSection || !chapters.length) return;
-      const n = chapters.length;
+    function updateTheaterDOM(t, p) {
+      const n = t.chapters.length;
+      if (!n) return;
       const seg = 1 / n;
 
-      // Update background layers: silky Ken Burns camera dolly + crossfade
-      bgs.forEach((bg, i) => {
+      t.bgs.forEach((bg, i) => {
         const start = i * seg;
         const end = (i + 1) * seg;
-        const fadeIn = i === 0 ? 1 : smoothstep(start - seg * 0.35, start + seg * 0.12, p);
-        const fadeOut = i === n - 1 ? 1 : 1 - smoothstep(end - seg * 0.22, end + seg * 0.25, p);
-        const opacity = clamp(fadeIn * fadeOut) * 0.9;
+        const fadeIn = i === 0 ? 1 : smoothstep(start - seg * 0.36, start + seg * 0.14, p);
+        const fadeOut = i === n - 1 ? 1 : 1 - smoothstep(end - seg * 0.22, end + seg * 0.24, p);
+        const op = clamp(fadeIn * fadeOut) * 0.9;
 
         const local = clamp((p - (start - seg * 0.25)) / (seg * 1.5));
-        const scale = lerp(1.16, 1.0, local);
+        const sc = lerp(1.16, 1.0, local);
         const tx = lerp(i % 2 === 0 ? -1.4 : 1.4, 0, local);
         const ty = lerp(2.2, -1.6, local);
         const blur = (1 - clamp(fadeIn * fadeOut)) * 10;
 
-        bg.style.opacity = opacity.toFixed(3);
-        bg.style.transform = `translate3d(${tx.toFixed(2)}%, ${ty.toFixed(2)}%, 0) scale(${scale.toFixed(3)})`;
+        bg.style.opacity = op.toFixed(3);
+        bg.style.transform = `translate3d(${tx.toFixed(2)}%, ${ty.toFixed(2)}%, 0) scale(${sc.toFixed(3)})`;
         bg.style.filter = `saturate(1.14) contrast(1.06) blur(${blur.toFixed(1)}px)`;
       });
 
-      // Update story chapter typography: optical blur-focus pull + vertical glide
-      chapters.forEach((chEl, i) => {
+      t.chapters.forEach((chEl, i) => {
         const start = i * seg;
         const end = (i + 1) * seg;
         const enter = i === 0 ? 1 : smoothstep(start - seg * 0.12, start + seg * 0.16, p);
@@ -218,9 +219,7 @@
         const vis = clamp(enter * exit);
 
         const local = clamp((p - start) / seg);
-        const shiftY = i === 0 && p < seg * 0.2
-          ? lerp(-50, -52, local)
-          : lerp(-36, -64, local);
+        const shiftY = i === 0 && p < seg * 0.2 ? lerp(-50, -52, local) : lerp(-36, -64, local);
         const sc = lerp(0.955, 1.025, local);
         const blur = (1 - vis) * 12;
 
@@ -230,84 +229,75 @@
         chEl.classList.toggle("is-active", vis > 0.35);
       });
 
-      // Update bottom timeline scrubber progress bars
-      stepBtns.forEach((btn, i) => {
+      t.stepBtns.forEach((btn, i) => {
         const start = i * seg;
-        const fillProg = clamp((p - start) / seg);
-        if (stepFills[i]) {
-          stepFills[i].style.transform = `scaleX(${fillProg.toFixed(3)})`;
-        }
-        const active = p >= start - 0.02 && (i === n - 1 || p < (i + 1) * seg);
-        btn.classList.toggle("is-active", active);
+        const fill = clamp((p - start) / seg);
+        if (t.stepFills[i]) t.stepFills[i].style.transform = `scaleX(${fill.toFixed(3)})`;
+        btn.classList.toggle("is-active", p >= start - 0.02 && (i === n - 1 || p < (i + 1) * seg));
       });
 
-      // Update cinematic timecode (00:00 -> 01:00)
-      if (timecodeEl) {
+      if (t.timecodeEl) {
         const totalSec = Math.round(p * 60);
         const mm = String(Math.floor(totalSec / 60)).padStart(2, "0");
         const ss = String(totalSec % 60).padStart(2, "0");
-        timecodeEl.textContent = `${mm}:${ss} / 01:00`;
+        t.timecodeEl.textContent = `${mm}:${ss} / 01:00`;
       }
     }
 
-    /* Update subtle vertical parallax on non-pinned showcase media */
     function updateParallax() {
       const vh = window.innerHeight;
       for (const el of parallaxEls) {
         const rect = el.parentElement?.getBoundingClientRect();
         if (!rect || rect.bottom < -120 || rect.top > vh + 120) continue;
         const norm = clamp((vh - rect.top) / (vh + rect.height));
-        const speed = Number(el.dataset.parallax || "32");
+        const speed = Number(el.dataset.parallax || "28");
         const y = lerp(-speed, speed, norm);
         el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) scale(1.09)`;
       }
     }
 
-    /* Main silky 60fps render loop */
-    function tick(now) {
-      if (!state.running) return;
-      const dt = Math.min(0.05, (now - state.lastTime) / 1000);
-      state.lastTime = now;
-      const ease = 1 - Math.pow(0.001, dt); // framerate-independent smooth glide
-      const lerpAmt = Math.min(0.14, ease * 0.14 + 0.045);
-
-      state.docCurrent = lerp(state.docCurrent, state.docTarget, lerpAmt);
-      state.prevCin = state.cinCurrent;
-      state.cinCurrent = lerp(state.cinCurrent, state.cinTarget, 0.085);
-
-      if (progressBar) {
-        progressBar.style.transform = `scaleX(${state.docCurrent.toFixed(4)})`;
-      }
-
-      if (cinemaSection) {
-        const velocity = state.cinCurrent - state.prevCin;
-        updateCinemaDOM(state.cinCurrent);
-        drawCinemaCanvas(state.cinCurrent, velocity, now / 1000);
-      }
-
-      if (parallaxEls.length) {
-        updateParallax();
-      }
-
-      requestAnimationFrame(tick);
+    /* Render initial state synchronously for instant crisp first frame */
+    for (const t of theaters) {
+      updateTheaterDOM(t, t.target);
+      t.current = t.target;
+      drawTheaterCanvas(t, t.current, 0, 0);
     }
 
-    /* Initialize first frame synchronously to avoid blank flicker */
-    if (cinemaSection) {
-      updateCinemaDOM(0);
-      drawCinemaCanvas(0, 0, 0);
+    let running = true;
+    let lastTime = performance.now();
+
+    function tick(now) {
+      if (!running) return;
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      const ease = Math.min(0.14, (1 - Math.pow(0.001, dt)) * 0.14 + 0.045);
+
+      docCurrent = lerp(docCurrent, docTarget, ease);
+      if (progressBar) progressBar.style.transform = `scaleX(${docCurrent.toFixed(4)})`;
+
+      const timeSec = now / 1000;
+      for (const t of theaters) {
+        if (!t.inView) continue;
+        t.prev = t.current;
+        t.current = lerp(t.current, t.target, 0.09);
+        updateTheaterDOM(t, t.current);
+        drawTheaterCanvas(t, t.current, t.current - t.prev, timeSec);
+      }
+
+      if (parallaxEls.length) updateParallax();
+      requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
 
     document.addEventListener("visibilitychange", () => {
-      state.running = !document.hidden;
-      if (state.running) {
-        state.lastTime = performance.now();
+      running = !document.hidden;
+      if (running) {
+        lastTime = performance.now();
         requestAnimationFrame(tick);
       }
     });
 
-    /* Subtle 3D tilt hover on .card-tilt cards */
+    /* Subtle 3D tilt hover */
     document.querySelectorAll(".card-tilt").forEach((card) => {
       card.addEventListener("pointermove", (e) => {
         if (window.innerWidth < 900) return;

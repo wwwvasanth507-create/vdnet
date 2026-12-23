@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact — VDNET Technologies</title>
-  <meta name="description" content="Contact VDNET Technologies for product inquiries, software engineering, AI and cloud solutions, or partnerships.">
+  <meta name="description" content="Contact VDNET Technologies in Cuddalore, Tamil Nadu, India for product inquiries, software engineering, AI and cloud solutions, or partnerships.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#07080b">
   <link rel="canonical" href="https://vdnet.in/contact/">
@@ -27,7 +27,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="/assets/img/about-vision.jpg" fetchpriority="high">
 
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
@@ -36,7 +37,7 @@
   <link rel="stylesheet" href="/assets/css/cinema.css">
   <script src="/assets/js/theme.js"></script>
 </head>
-<body>
+<body class="has-cinema">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header" role="banner">
@@ -87,22 +88,57 @@
   </div>
 
   <main id="main-content">
-    <section class="page-hero">
-      <div class="grid-bg" aria-hidden="true"></div>
-      <div class="page-hero__glow" aria-hidden="true"></div>
-      <div class="container page-hero__inner">
-        <span class="eyebrow">Contact</span>
-        <h1 class="page-hero__title">Let's build something clear and lasting.</h1>
-        <p class="lead">
-          Reach out about software projects, AI and cloud architecture, product collaborations, or general inquiries. Form submissions route exclusively through Cloudflare Pages Functions (<span class="code-pill">/api/contact</span>).
-        </p>
+    <!-- 2-Chapter Pinned 4K Contact Theater -->
+    <section class="cinema-section cinema-section--2" data-cinema-section data-cinema-palette="cyan" aria-label="Contact VDNET Technologies">
+      <div class="cinema-sticky">
+        <div class="cinema-media" aria-hidden="true">
+          <img class="cinema-bg is-initial" data-cinema-bg src="/assets/img/about-vision.jpg" alt="" fetchpriority="high" decoding="async">
+          <img class="cinema-bg" data-cinema-bg src="/assets/img/edge-globe.jpg" alt="" decoding="async">
+        </div>
+        <div class="cinema-scrim" aria-hidden="true"></div>
+        <canvas class="cinema-canvas" aria-hidden="true"></canvas>
+
+        <div class="container cinema-content">
+          <div class="cinema-chapters">
+            <div class="cinema-chapter is-active" data-cinema-chapter>
+              <span class="cinema-chapter__eyebrow">01 / Contact</span>
+              <h1 class="cinema-chapter__title">
+                Let's build something <span class="serif-accent text-gradient">lasting.</span>
+              </h1>
+              <p class="cinema-chapter__desc">
+                Reach out regarding software engineering, AI and cloud solutions, VKShop, Lumina, or new collaborations.
+              </p>
+            </div>
+
+            <div class="cinema-chapter" data-cinema-chapter>
+              <span class="cinema-chapter__eyebrow">02 / Location & Reach</span>
+              <h2 class="cinema-chapter__title">
+                Cuddalore.<br>
+                <span class="serif-accent text-gradient">Connected</span> globally.
+              </h2>
+              <p class="cinema-chapter__desc">
+                Operating from Cuddalore, Tamil Nadu, India with edge-delivered platforms accessible 24/7 worldwide.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="container cinema-hud">
+          <div class="cinema-timeline" role="tablist" aria-label="Contact chapters">
+            <button class="cinema-step is-active" type="button" data-cinema-step><span class="cinema-step__label">01 Connect</span><span class="cinema-step__track"><span class="cinema-step__fill"></span></span></button>
+            <button class="cinema-step" type="button" data-cinema-step><span class="cinema-step__label">02 Reach</span><span class="cinema-step__track"><span class="cinema-step__fill"></span></span></button>
+          </div>
+          <div class="cinema-meta">
+            <span class="cinema-scroll-hint"><span class="cinema-scroll-hint__dot"></span> Scroll down</span>
+            <span data-cinema-timecode>00:00 / 01:00</span>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <div class="contact-layout">
-          <!-- Contact Information -->
+        <div class="contact-layout reveal">
           <div style="display:flex;flex-direction:column;gap:1.5rem;">
             <div class="contact-info-list">
               <div class="contact-info-item">
@@ -143,7 +179,7 @@
                 <div>
                   <div class="contact-info-item__label">Infrastructure</div>
                   <div class="contact-info-item__value">Cloudflare Edge Network</div>
-                  <p class="form-hint" style="margin-top:0.2rem;">Website available 24/7 with zero external backend servers.</p>
+                  <p class="form-hint" style="margin-top:0.2rem;">Available 24/7 with zero external backend servers.</p>
                 </div>
               </div>
             </div>
@@ -156,15 +192,13 @@
             </div>
           </div>
 
-          <!-- Contact Form -->
           <div class="card" style="padding:clamp(1.5rem, 3vw, 2.25rem);">
-            <h2 class="card__title" style="font-size:1.45rem;">Send a message</h2>
+            <h2 class="card__title" style="font-size:1.5rem;">Send a message</h2>
             <p class="card__text">
-              This form posts to <span class="code-pill">POST /api/contact</span> (Cloudflare Pages Function) with server-side validation, honeypot spam filtering, optional Turnstile verification, and Cloudflare D1 / KV / Email bindings.
+              Posts to <span class="code-pill">POST /api/contact</span> with server-side validation, honeypot spam filtering, optional Turnstile verification, and Cloudflare D1 / KV / Email bindings.
             </p>
 
             <form data-contact-form novalidate style="display:flex;flex-direction:column;gap:1.15rem;margin-top:0.5rem;">
-              <!-- Honeypot field for bot filtering -->
               <div class="hp-field" aria-hidden="true">
                 <label for="website">Leave this field empty</label>
                 <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
@@ -175,17 +209,14 @@
                   <label class="form-label" for="name">Full Name *</label>
                   <input class="form-input" type="text" id="name" name="name" placeholder="Your name" required autocomplete="name">
                 </div>
-
                 <div class="form-field">
                   <label class="form-label" for="email">Email Address *</label>
                   <input class="form-input" type="email" id="email" name="email" placeholder="you@company.com" required autocomplete="email">
                 </div>
-
                 <div class="form-field">
                   <label class="form-label" for="company">Company / Organization</label>
                   <input class="form-input" type="text" id="company" name="company" placeholder="Optional" autocomplete="organization">
                 </div>
-
                 <div class="form-field">
                   <label class="form-label" for="topic">Topic</label>
                   <select class="form-select" id="topic" name="topic">
@@ -199,21 +230,17 @@
                     <option value="Partnership">Partnership</option>
                   </select>
                 </div>
-
                 <div class="form-field form-field--full">
                   <label class="form-label" for="subject">Subject</label>
                   <input class="form-input" type="text" id="subject" name="subject" placeholder="Brief summary of your inquiry">
                 </div>
-
                 <div class="form-field form-field--full">
                   <label class="form-label" for="message">Message *</label>
                   <textarea class="form-textarea" id="message" name="message" placeholder="Tell us about your project, question, or idea..." required></textarea>
                 </div>
               </div>
 
-              <!-- Optional Cloudflare Turnstile widget mounts here when configured in config.js -->
               <div data-turnstile-mount></div>
-
               <div data-form-status class="form-status" hidden role="status" aria-live="polite"></div>
 
               <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;">
@@ -243,8 +270,8 @@
             </svg>
             <span class="brand__name">VDNET <span class="brand__suffix">Technologies</span></span>
           </a>
-          <p class="footer-tagline">Connecting Ideas. Creating Technology. Software development, artificial intelligence, cloud computing, and digital products.</p>
-          <span class="infra-pill">Hosted on Cloudflare Pages</span>
+          <p class="footer-tagline">Connecting Ideas. Creating Technology. Cuddalore, Tamil Nadu, India.</p>
+          <span class="infra-pill">Hosted on Cloudflare</span>
         </div>
         <div class="footer-col">
           <h3>Company</h3>

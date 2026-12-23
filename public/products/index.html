@@ -27,7 +27,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="/assets/img/hero-backdrop.jpg" fetchpriority="high">
 
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
@@ -36,7 +37,7 @@
   <link rel="stylesheet" href="/assets/css/cinema.css">
   <script src="/assets/js/theme.js"></script>
 </head>
-<body>
+<body class="has-cinema">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header" role="banner">
@@ -88,15 +89,67 @@
   </div>
 
   <main id="main-content">
-    <section class="page-hero">
-      <div class="grid-bg" aria-hidden="true"></div>
-      <div class="page-hero__glow" aria-hidden="true"></div>
-      <div class="container page-hero__inner">
-        <span class="eyebrow">Product Directory</span>
-        <h1 class="page-hero__title">One ecosystem. Independent digital products.</h1>
-        <p class="lead">
-          Each VDNET product carries its own purpose, identity, and roadmap while sharing our engineering principles. Status labels reflect honest current progress — no inflated metrics.
-        </p>
+    <!-- 3-Chapter Pinned 4K Products Theater -->
+    <section class="cinema-section cinema-section--3" data-cinema-section data-cinema-palette="violet" aria-label="VDNET Products Film">
+      <div class="cinema-sticky">
+        <div class="cinema-media" aria-hidden="true">
+          <img class="cinema-bg is-initial" data-cinema-bg src="/assets/img/hero-backdrop.jpg" alt="" fetchpriority="high" decoding="async">
+          <img class="cinema-bg" data-cinema-bg src="/assets/img/vkshop-cinema.jpg" alt="" decoding="async">
+          <img class="cinema-bg" data-cinema-bg src="/assets/img/lumina-cinema.jpg" alt="" decoding="async">
+        </div>
+        <div class="cinema-scrim" aria-hidden="true"></div>
+        <canvas class="cinema-canvas" aria-hidden="true"></canvas>
+
+        <div class="container cinema-content">
+          <div class="cinema-chapters">
+            <div class="cinema-chapter is-active" data-cinema-chapter>
+              <span class="cinema-chapter__eyebrow">01 / Product Directory</span>
+              <h1 class="cinema-chapter__title">
+                One ecosystem.<br>
+                <span class="serif-accent text-gradient">Independent</span> products.
+              </h1>
+              <p class="cinema-chapter__desc">
+                Every product carries its own identity, purpose, and roadmap while running on Cloudflare's global edge network.
+              </p>
+            </div>
+
+            <div class="cinema-chapter" data-cinema-chapter>
+              <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+                <span class="cinema-chapter__eyebrow cinema-chapter__eyebrow--blue">02 / E-Commerce</span>
+                <span class="cinema-chapter__badge">Live</span>
+              </div>
+              <h2 class="cinema-chapter__title">VKShop</h2>
+              <p class="cinema-chapter__desc">Sleek, responsive digital storefront crafted for quick product discovery and smooth shopping on any device.</p>
+              <div class="cinema-chapter__actions">
+                <a class="btn btn--primary btn--lg" href="https://home.vkshop.workers.dev" target="_blank" rel="noopener noreferrer">Visit VKShop →</a>
+              </div>
+            </div>
+
+            <div class="cinema-chapter" data-cinema-chapter>
+              <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+                <span class="cinema-chapter__eyebrow cinema-chapter__eyebrow--violet">03 / Streaming & OTT</span>
+                <span class="cinema-chapter__badge">Live</span>
+              </div>
+              <h2 class="cinema-chapter__title">Lumina</h2>
+              <p class="cinema-chapter__desc">Cinematic entertainment streaming platform built with dark-first visual drama and fast edge playback.</p>
+              <div class="cinema-chapter__actions">
+                <a class="btn btn--primary btn--lg" href="https://vk.720725115113.workers.dev/" target="_blank" rel="noopener noreferrer">Launch Lumina →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="container cinema-hud">
+          <div class="cinema-timeline" role="tablist" aria-label="Product chapters">
+            <button class="cinema-step is-active" type="button" data-cinema-step><span class="cinema-step__label">01 Ecosystem</span><span class="cinema-step__track"><span class="cinema-step__fill"></span></span></button>
+            <button class="cinema-step" type="button" data-cinema-step><span class="cinema-step__label">02 VKShop</span><span class="cinema-step__track"><span class="cinema-step__fill"></span></span></button>
+            <button class="cinema-step" type="button" data-cinema-step><span class="cinema-step__label">03 Lumina</span><span class="cinema-step__track"><span class="cinema-step__fill"></span></span></button>
+          </div>
+          <div class="cinema-meta">
+            <span class="cinema-scroll-hint"><span class="cinema-scroll-hint__dot"></span> Scroll to play</span>
+            <span data-cinema-timecode>00:00 / 01:00</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -113,42 +166,34 @@
 
         <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.25rem;">
           <p class="mono" style="font-size:0.78rem;color:var(--ink-muted);" data-product-count aria-live="polite"></p>
-          <span class="form-hint">Select any product to inspect its full feature list</span>
+          <span class="form-hint">Select any product to inspect its full details</span>
         </div>
 
-        <div class="grid grid--3" data-products-grid>
+        <div class="grid grid--2" data-products-grid>
           <noscript>
-            <article class="card">
-              <h2 class="card__title">VKShop</h2>
-              <p class="card__text">E-Commerce — Live. Visit <a href="https://home.vkshop.workers.dev" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">home.vkshop.workers.dev</a>.</p>
-            </article>
-            <article class="card">
-              <h2 class="card__title">Lumina</h2>
-              <p class="card__text">Streaming & Entertainment — Live. Visit <a href="https://vk.720725115113.workers.dev/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">vk.720725115113.workers.dev</a>.</p>
-            </article>
+            <article class="card"><h2 class="card__title">VKShop</h2><p class="card__text">E-Commerce — Live. Visit <a href="https://home.vkshop.workers.dev" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">home.vkshop.workers.dev</a>.</p></article>
+            <article class="card"><h2 class="card__title">Lumina</h2><p class="card__text">Streaming & Entertainment — Live. Visit <a href="https://vk.720725115113.workers.dev/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">vk.720725115113.workers.dev</a>.</p></article>
           </noscript>
         </div>
       </div>
     </section>
 
-    <!-- Extensibility note for future products -->
     <section class="section section--elevated section--bordered">
       <div class="container">
-        <div class="cta-banner reveal">
-          <span class="eyebrow">Built to Expand</span>
-          <h2 class="cta-banner__title">Designed for future VDNET products.</h2>
-          <p class="lead">
-            The directory is driven from a single modular data source (<span class="code-pill">assets/js/products-data.js</span>). New products, logos, categories, live links, and statuses can be added without modifying page layouts.
-          </p>
+        <div class="cta-banner cta-banner--cinema reveal">
+          <img class="cta-banner__bg" data-parallax="22" src="/assets/img/automation-core.jpg" alt="" loading="lazy" decoding="async">
+          <div class="cta-banner__scrim" aria-hidden="true"></div>
+          <span class="eyebrow" style="color:#67e8f9;">Built to Expand</span>
+          <h2 class="cta-banner__title">Designed for future <span class="serif-accent">VDNET</span> products.</h2>
+          <p class="lead">Driven from a single modular source (<span class="code-pill" style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);color:#fff;">products-data.js</span>), new releases slot straight into the showcase.</p>
           <div class="cta-banner__actions">
-            <a class="btn btn--primary btn--lg" href="/contact/?subject=Product%20Collaboration">Collaborate With Us</a>
+            <a class="btn btn--primary btn--lg" href="/contact/?subject=Product%20Collaboration">Collaborate With Us →</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Accessible Product Details Modal -->
   <div class="modal-backdrop" data-product-modal aria-hidden="true">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
       <button type="button" class="modal__close" data-modal-close aria-label="Close product details">
@@ -171,8 +216,8 @@
             </svg>
             <span class="brand__name">VDNET <span class="brand__suffix">Technologies</span></span>
           </a>
-          <p class="footer-tagline">Connecting Ideas. Creating Technology. Software development, artificial intelligence, cloud computing, and digital products.</p>
-          <span class="infra-pill">Hosted on Cloudflare Pages</span>
+          <p class="footer-tagline">Connecting Ideas. Creating Technology. Cuddalore, Tamil Nadu, India.</p>
+          <span class="infra-pill">Hosted on Cloudflare</span>
         </div>
         <div class="footer-col">
           <h3>Company</h3>
