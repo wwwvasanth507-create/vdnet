@@ -1,18 +1,26 @@
 # ==========================================================================
-# VDNET Technologies — Cloudflare Pages Configuration
+# VDNET Technologies — Cloudflare Configuration (vdnet.in)
 # --------------------------------------------------------------------------
-# Hosting is 100% Cloudflare Pages (static output + optional Pages Functions).
-# Replace placeholder IDs below only after creating your bindings in the
-# Cloudflare Dashboard or via Wrangler CLI.
+# Configured for Cloudflare Workers Static Assets (`npx wrangler deploy`)
+# so GitHub-connected Cloudflare builds succeed out of the box.
+# Static files in ./public (including _headers, _redirects, and 404.html)
+# are served directly from Cloudflare's edge CDN, and /api/contact routes
+# to functions/api/contact.js via src/worker.js.
 # ==========================================================================
 
 name = "vdnet"
+main = "./src/worker.js"
 compatibility_date = "2026-12-01"
-pages_build_output_dir = "./public"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "404-page"
+run_worker_first = ["/api/*"]
 
 # --- Optional: Cloudflare D1 Database for contact submissions ---
-# 1. Create database:  wrangler d1 create vdnet-contact
-# 2. Apply schema:     wrangler d1 execute vdnet-contact --remote --file=./schema.sql
+# 1. Create database:  npx wrangler d1 create vdnet-contact
+# 2. Apply schema:     npx wrangler d1 execute vdnet-contact --remote --file=./schema.sql
 # 3. Uncomment below and insert the returned database_id:
 #
 # [[d1_databases]]
@@ -21,7 +29,7 @@ pages_build_output_dir = "./public"
 # database_id = "YOUR_D1_DATABASE_ID"
 
 # --- Optional: Cloudflare KV Namespace for contact submissions ---
-# 1. Create namespace: wrangler kv namespace create CONTACT_KV
+# 1. Create namespace: npx wrangler kv namespace create CONTACT_KV
 # 2. Uncomment below and insert the returned id:
 #
 # [[kv_namespaces]]
@@ -29,16 +37,16 @@ pages_build_output_dir = "./public"
 # id = "YOUR_KV_NAMESPACE_ID"
 
 # --- Optional: Cloudflare Email Service (send_email binding) ---
-# Requires Cloudflare Email Routing configured on your custom domain.
+# Requires Cloudflare Email Routing configured on vdnet.in.
 #
 # [[send_email]]
 # name = "SEND_EMAIL"
-# destination_address = "contact@yourdomain.com"
+# destination_address = "contact@vdnet.in"
 
 # --- Optional: Environment Variables (set secrets via Dashboard/CLI) ---
 # [vars]
-# CONTACT_TO_EMAIL = "contact@yourdomain.com"
-# CONTACT_FROM_EMAIL = "noreply@yourdomain.com"
+# CONTACT_TO_EMAIL = "contact@vdnet.in"
+# CONTACT_FROM_EMAIL = "noreply@vdnet.in"
 #
 # Secrets (never commit plaintext values!):
-#   wrangler pages secret put TURNSTILE_SECRET_KEY
+#   npx wrangler secret put TURNSTILE_SECRET_KEY

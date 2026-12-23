@@ -87,19 +87,19 @@ vdnet/
 
 ---
 
-## Deploy to Cloudflare Pages (GitHub Auto-Deployment)
+## Deploy to Cloudflare (GitHub Auto-Deployment)
 
-1. Push this repository to GitHub (`main` branch).
-2. Sign in to the **Cloudflare Dashboard** → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-3. Select the **`vdnet`** GitHub repository.
-4. Configure build settings:
-   - **Production branch:** `main`
-   - **Framework preset:** `None`
-   - **Build command:** *(leave empty)*
-   - **Build output directory:** `public`
-5. Click **Save and Deploy**.
+This repository works with **both** Cloudflare deployment modes on the free tier:
 
-Cloudflare Pages will automatically deploy every future push to `main` and generate preview URLs for pull requests. Because `functions/` sits at the repository root alongside `public/`, Cloudflare automatically compiles and mounts `functions/api/contact.js` at `/api/contact`.
+### Option 1: Cloudflare Workers Builds (`npx wrangler deploy` — Default UI)
+1. Connect the **`vdnet`** GitHub repository (`main` branch) in **Workers & Pages**.
+2. Leave the deploy command as **`npx wrangler deploy`**.
+3. `wrangler.toml` serves `public/` via Cloudflare **Static Assets** (`_headers`, `_redirects`, and `404.html` included) and routes `/api/contact` through `src/worker.js` to `functions/api/contact.js`.
+
+### Option 2: Classic Cloudflare Pages (`public` output directory)
+1. Go to **Workers & Pages** → **Create** → **Pages** (*"Looking to deploy Pages? Get started"*) → **Connect to Git**.
+2. Select **`vdnet`** (`main` branch), Framework preset **`None`**, Build command *(empty)*, Build output directory **`public`**.
+3. You can also deploy manually with `npx wrangler pages deploy ./public`.
 
 ---
 
